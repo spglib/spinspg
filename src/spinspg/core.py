@@ -25,11 +25,10 @@ def get_spin_symmetry(
     symprec: float = 1e-5,
     mag_symprec: float | None = None,
     angle_tolerance: float = -1.0,
-    backend: SYMMETRY_FINDER_BACKEND = "spglib",
+    backend: SYMMETRY_FINDER_BACKEND = "moyopy",
 ) -> tuple[SpinOnlyGroup, NDArrayInt, NDArrayFloat, NDArrayFloat]:
     """Return spin symmetry operations of a given spin arrangement.
 
-    See :ref:`Spglib's document <spglib:py_variables_crystal_structure>` for how to specify the spin arrangement by ``lattice``, ``positions``, ``numbers``, and ``magmoms`` in details.
     With the returned spin symmetry operations, the ``i``-th spin symmetry operation maps point coordinates ``x`` to ``rotations[i] @ x + translations[i]`` and magnetic moment ``m`` to ``spin_rotations[i] @ m``.
 
     Parameters
@@ -43,11 +42,14 @@ def get_spin_symmetry(
     magmoms: array, (num_sites, 3)
         ``magmoms[i, :]`` is a magnetic moments at the ``i``-th site in Cartesian coordinates.
     symprec: float, default=1e-5
-        See :ref:`spglib:variables_symprec`.
+        Cartesian distance tolerance in the same units as the lattice vectors.
     mag_symprec: float | None
-        See :ref:`spglib:variables_mag_symprec`.
+        Tolerance for differences between magnetic moments. Defaults to ``symprec``.
     angle_tolerance: float, default=-1
-        See :ref:`spglib:variables_angle_tolerance`.
+        Angular tolerance in degrees. The default uses the backend's automatic tolerance.
+    backend: {"moyopy", "spglib"}, default="moyopy"
+        Backend for the nonmagnetic symmetry search. Install ``spinspg[spglib]``
+        to select the spglib backend explicitly.
 
     Returns
     -------

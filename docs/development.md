@@ -25,7 +25,7 @@ search, and reports the median of five unprofiled 256-frame passes. It also time
 256 distinct cells obtained by uniformly scaling the rutile lattice. Both
 workloads call `get_spin_symmetry` for each frame, including geometry preparation.
 Optional cProfile passes run after the unprofiled measurements. Use
-`--backend moyopy` to measure that backend.
+`--backend spglib` to compare the optional spglib backend with the moyopy default.
 
 The retained changes use indexed permutation composition, species-grouped site
 candidates, exact integer-rotation identity checks, batched rotation-integrality

@@ -96,6 +96,21 @@ def test_get_pointgroup_representative(symbol, idx):
         assert np.allclose(ri_actual, pg_std[i])
 
 
+def test_pointgroup_representative_in_sheared_fcc_primitive_basis():
+    standard = np.asarray(get_pointgroup_representative_from_symbol("m-3m"))
+    primitive = np.array([[0, 1, 1], [1, 0, 1], [1, 1, 0]]) / 2
+    shear = np.array([[1, 2, 1], [0, 1, 3], [0, 0, 1]])
+    basis = primitive @ shear
+    rotations = np.rint(np.linalg.inv(basis) @ standard @ basis).astype(int)
+
+    symbol, transform, mapping = get_pointgroup_representative(rotations)
+    assert symbol == "m-3m"
+    assert sorted(mapping) == list(range(len(standard)))
+    np.testing.assert_allclose(
+        np.linalg.inv(transform) @ rotations[mapping] @ transform, standard, atol=1e-10
+    )
+
+
 def test_get_integer_point_group_3m():
     # 3m
     cart_rotations = np.array(

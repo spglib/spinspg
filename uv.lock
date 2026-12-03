@@ -1286,19 +1286,39 @@ wheels = [
 
 [[package]]
 name = "moyopy"
-version = "0.7.1"
+version = "0.21.0"
 source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "typing-extensions", version = "4.15.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-    { name = "typing-extensions", version = "4.16.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+resolution-markers = [
+    "python_full_version < '3.11'",
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/0a/df/911d3f027ddf29fc82607c0ab194480777a05ed7d3af78cc55d0cf3fd513/moyopy-0.7.1.tar.gz", hash = "sha256:9c0783d88d33fbb8c5fbe568c2f71aa35a4fc8066ff984e2196f5b0e66632382", size = 411614, upload-time = "2025-10-25T03:56:45.572Z" }
+dependencies = [
+    { name = "typing-extensions", version = "4.16.0", source = { registry = "https://pypi.org/simple" } },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/9a/24/d32cc4858dbffebf4b08bb186ba804ae613b7801e69364f0e7e8b648e2e0/moyopy-0.21.0.tar.gz", hash = "sha256:cb58e49508c78bf9de6ab5af8b5adb1e09f6315df4c3f7fd5f815d9f84192f69", size = 573124, upload-time = "2026-09-28T11:28:05.201Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a0/3c/c71842f0aae8982f233dff2b01006353302e2c8c3093b9a18d624afe53e0/moyopy-0.7.1-cp39-abi3-macosx_10_12_x86_64.whl", hash = "sha256:77c3949df12f247071701a31d4b687494bfae444343105128603bb723e27db7d", size = 867093, upload-time = "2025-10-25T03:56:38.765Z" },
-    { url = "https://files.pythonhosted.org/packages/1b/55/1d23dcfc2dad9004d0d2d324b9c7817a42bfbe7d8d7f7d6e074dbc2f0c67/moyopy-0.7.1-cp39-abi3-macosx_11_0_arm64.whl", hash = "sha256:544259c619bb9878f543cca75dde2d65fb43d55b561efabddfac27f8829b6d79", size = 842122, upload-time = "2025-10-25T03:56:40.367Z" },
-    { url = "https://files.pythonhosted.org/packages/a0/72/c25cc515242d1be0faa834c54626610b10b74ff25e14d019cad40c85018d/moyopy-0.7.1-cp39-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:fdfe44de2874a37dbcce27440831bc08ec61d5a9db3b398197fbbc364074c528", size = 999140, upload-time = "2025-10-25T03:56:41.654Z" },
-    { url = "https://files.pythonhosted.org/packages/e2/07/df7532c9fa965c433a930cb64a65ea425d950a055c4ec2eb8a42f2afc038/moyopy-0.7.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:e494484af2c9d1cf3df7576527b40b401fc9f1839a65900263836c82515536f4", size = 959004, upload-time = "2025-10-25T03:56:43.147Z" },
-    { url = "https://files.pythonhosted.org/packages/8f/f4/6815d5cf5725b265d29fad18ad00713e63c2cf880acba228d1a829e0b8ba/moyopy-0.7.1-cp39-abi3-win_amd64.whl", hash = "sha256:eed450b41bc06ad181ff8c089cd49eb3d7a71be1e33a48b08c16be9f8d8c4a36", size = 682554, upload-time = "2025-10-25T03:56:44.52Z" },
+    { url = "https://files.pythonhosted.org/packages/54/6b/2bb0cedc379bc19d335ca3d975be61cb2fba878fc0568d066a917a06a710/moyopy-0.21.0-cp310-abi3-macosx_10_12_x86_64.whl", hash = "sha256:dd274a661d3f1707be18068cffa5baf8264d06ebc381cf8dce1e22cf7efb9d0f", size = 1069723, upload-time = "2026-09-28T11:27:59.065Z" },
+    { url = "https://files.pythonhosted.org/packages/c2/cd/89c61b66d204511c9811da8e99e468b7c632da42357e61c5fcd32a7b8cfa/moyopy-0.21.0-cp310-abi3-macosx_11_0_arm64.whl", hash = "sha256:9a53d475abdced1c393b4a046ad1ddbfed1f61b967e4d20df8a754755916bc80", size = 1056564, upload-time = "2026-09-28T11:28:00.55Z" },
+    { url = "https://files.pythonhosted.org/packages/00/ef/a0b2e5ac26bc75ae088a14fcc5b4af9ef5362ed01ccbd02b0aaf9909e68a/moyopy-0.21.0-cp310-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:81d3499f8d282409141a257e75a922287d5fd2e434279b4ddcbc46f35d7a2696", size = 1279259, upload-time = "2026-09-28T11:28:01.98Z" },
+    { url = "https://files.pythonhosted.org/packages/72/55/9a7d9a4bea56f3f7d01908b918f84bb2146a8e2d090d9b19f8c5cc08366c/moyopy-0.21.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:3e167a42ec8c5534687a08e07d172e4beb7c9fca657a759850e5d319fd1843fd", size = 1199400, upload-time = "2026-09-28T11:28:03.047Z" },
+    { url = "https://files.pythonhosted.org/packages/2d/64/5b7877f19ed03fe8eec621b7cf7dc0044c83902acafe3366fff3b21eafb8/moyopy-0.21.0-cp310-abi3-win_amd64.whl", hash = "sha256:94a6c8950fdeaf4f503e3407fe294bb37976733df45f8544157b9c72ee989bbe", size = 932483, upload-time = "2026-09-28T11:28:04.113Z" },
+]
+
+[[package]]
+name = "moyopy"
+version = "0.22.3"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+    "python_full_version >= '3.11.5' and python_full_version < '3.13'",
+    "python_full_version >= '3.11' and python_full_version < '3.11.5'",
+]
+sdist = { url = "https://files.pythonhosted.org/packages/50/21/f0b5ae9289f7bd6e61eaf7e4a0a33229f165970bee67e1eba05e8b214a17/moyopy-0.22.3.tar.gz", hash = "sha256:3c55d3b99da9a653a3f92f2b2a30ae5ed9d9d56e843f59053e9d1ac37483cf7b", size = 527752, upload-time = "2026-11-29T23:06:03.44Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/cd/34/8db32f4ff64c1c89edba30c7bf64e59009160eafdf0873c1217e88e38051/moyopy-0.22.3-cp311-abi3-macosx_10_12_x86_64.whl", hash = "sha256:02fd89550b81be9341d92c9ced1929d8bf63ecab72e98e912e0b9ff01b355118", size = 1087471, upload-time = "2026-11-29T23:05:58.017Z" },
+    { url = "https://files.pythonhosted.org/packages/32/f0/697d6fb2779682c2a4600531fdce6736cfb663ae3882798f932b3c68e58a/moyopy-0.22.3-cp311-abi3-macosx_11_0_arm64.whl", hash = "sha256:89ced8d988772128913b8343dd56a2de7990504d040f832153cf14a5ff813e1f", size = 1072959, upload-time = "2026-11-29T23:05:59.211Z" },
+    { url = "https://files.pythonhosted.org/packages/84/70/5a89d85af91021441c80b2b3455a44f93246025c694ab69137e9c9b41770/moyopy-0.22.3-cp311-abi3-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:d7b61157d9c7837e3fa08ea6ffec17397df30d94149096ca5779d80c8fc18a69", size = 1292033, upload-time = "2026-11-29T23:06:00.309Z" },
+    { url = "https://files.pythonhosted.org/packages/18/f8/e67c2280c0d72a69b740b2ba2baddcd2c95180c32a495f284c8b8f146166/moyopy-0.22.3-cp311-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl", hash = "sha256:a97f9a49e452bc2010438c2c68bc696578a1378a3a50f53cf9ec59398348b912", size = 1226792, upload-time = "2026-11-29T23:06:01.205Z" },
+    { url = "https://files.pythonhosted.org/packages/bb/98/6d7207136386af4f1454e5cb4c0b268bac616d5a66e5178444b95b6885ea/moyopy-0.22.3-cp311-abi3-win_amd64.whl", hash = "sha256:94f2419a1e9129e219f3e069da918cf987e2e2143625eb95c4bdb03a3362ae6f", size = 958989, upload-time = "2026-11-29T23:06:02.348Z" },
 ]
 
 [[package]]
@@ -2625,12 +2645,12 @@ name = "spinspg"
 source = { editable = "." }
 dependencies = [
     { name = "hsnf" },
-    { name = "moyopy" },
+    { name = "moyopy", version = "0.21.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "moyopy", version = "0.22.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "numpy", version = "2.2.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "numpy", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "setuptools" },
     { name = "setuptools-scm" },
-    { name = "spglib" },
     { name = "spgrep" },
     { name = "typing-extensions", version = "4.15.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "typing-extensions", version = "4.16.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
@@ -2649,6 +2669,7 @@ dev = [
     { name = "pre-commit" },
     { name = "pytest" },
     { name = "pytest-cov" },
+    { name = "spglib" },
     { name = "spgrep-modulation" },
     { name = "sphinx", version = "8.1.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "sphinx", version = "8.2.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
@@ -2669,10 +2690,14 @@ docs = [
     { name = "sphinx-autobuild", version = "2025.8.25", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "sphinx-book-theme" },
 ]
+spglib = [
+    { name = "spglib" },
+]
 testing = [
     { name = "pre-commit" },
     { name = "pytest" },
     { name = "pytest-cov" },
+    { name = "spglib" },
 ]
 
 [package.dev-dependencies]
@@ -2688,7 +2713,7 @@ requires-dist = [
     { name = "importlib-metadata", marker = "extra == 'docs'" },
     { name = "ipython", marker = "extra == 'dev'" },
     { name = "linkify-it-py", marker = "extra == 'docs'" },
-    { name = "moyopy", specifier = ">=0.7.1" },
+    { name = "moyopy", specifier = ">=0.21.0" },
     { name = "myst-parser", marker = "extra == 'docs'" },
     { name = "numpy", specifier = ">=1.20.1" },
     { name = "pre-commit", marker = "extra == 'testing'" },
@@ -2696,7 +2721,8 @@ requires-dist = [
     { name = "pytest-cov", marker = "extra == 'testing'" },
     { name = "setuptools" },
     { name = "setuptools-scm" },
-    { name = "spglib", specifier = ">=2.5" },
+    { name = "spglib", marker = "extra == 'spglib'", specifier = ">=2.5" },
+    { name = "spglib", marker = "extra == 'testing'", specifier = ">=2.5" },
     { name = "spgrep", specifier = ">=0.3.2" },
     { name = "spgrep-modulation", marker = "extra == 'dev'", specifier = ">=0.2.5" },
     { name = "sphinx", marker = "extra == 'docs'" },
@@ -2708,7 +2734,7 @@ requires-dist = [
     { name = "typing-extensions" },
     { name = "wheel" },
 ]
-provides-extras = ["testing", "docs", "dev"]
+provides-extras = ["spglib", "testing", "docs", "dev"]
 
 [package.metadata.requires-dev]
 dev = [

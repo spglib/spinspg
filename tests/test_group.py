@@ -1,3 +1,5 @@
+import sys
+
 import numpy as np
 import pytest
 from spglib import get_magnetic_symmetry
@@ -19,6 +21,25 @@ def test_get_symmetry_with_cell(fcc, backend: SYMMETRY_FINDER_BACKEND):
     symmetry = get_symmetry_with_cell(lattice, positions, numbers, 1e-5, -1, backend=backend)
     assert symmetry.prim_rotations.shape == (48, 3, 3)
     assert symmetry.prim_centerings.shape == (4, 3)
+
+
+def test_distorted_primitive_basis_reconstructs_input_cell(fcc):
+    lattice, positions, numbers, _ = fcc
+    lattice = lattice.copy()
+    lattice[1, 0] += 1e-5
+    symmetry = get_symmetry_with_cell(lattice, positions, numbers, 1e-3, -1)
+    assert len(symmetry.prim_rotations) == 48
+    np.testing.assert_allclose(
+        symmetry.transformation.T @ symmetry.prim_lattice, lattice, atol=1e-12
+    )
+
+
+def test_missing_optional_spglib(fcc, monkeypatch):
+    lattice, positions, numbers, moments = fcc
+    monkeypatch.setitem(sys.modules, "spglib", None)
+    get_spin_symmetry(lattice, positions, numbers, moments)
+    with pytest.raises(ImportError, match=r"spinspg\[spglib\]"):
+        get_spin_symmetry(lattice, positions, numbers, moments, backend="spglib")
 
 
 @pytest.mark.parametrize("backend", ["spglib", "moyopy"])

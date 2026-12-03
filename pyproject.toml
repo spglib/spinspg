@@ -9,7 +9,7 @@ build-backend = "setuptools.build_meta"
 name = "spinspg"
 dynamic = ["version"]
 readme = "README.md"
-description = "Python package for detecting spin space group on top of spglib"
+description = "Python package for detecting spin space groups with moyopy"
 authors = [
     {name = "Kohei Shinohara", email = "kshinohara0508@gmail.com"},
 ]
@@ -35,10 +35,9 @@ dependencies = [
     "wheel",
     "typing_extensions",
     "numpy>=1.20.1",
-    "spglib>=2.5",
     "hsnf>=0.3.15", # Hermite normal form
     "spgrep>=0.3.2",
-    "moyopy>=0.7.1",
+    "moyopy>=0.21.0",
 ]
 
 [project.urls]
@@ -46,7 +45,9 @@ homepage = "https://github.com/spglib/spinspg"
 repository = "https://github.com/spglib/spinspg"
 
 [project.optional-dependencies]
+spglib = ["spglib>=2.5"]
 testing = [
+    "spglib>=2.5",
     "pytest",
     "pytest-cov",
     "pre-commit",

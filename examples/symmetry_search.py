@@ -37,7 +37,7 @@ sog, rotations, translations, spin_rotations = get_spin_symmetry(
 print(f"Spin-only group: {sog}")  # COLLINEAR(axis=[0. 0. 1.])
 
 # Some operations have nontrivial spin rotations
-idx = 2
+idx = next(i for i, rotation in enumerate(spin_rotations) if rotation[2, 2] < 0)
 print(f"Rotation ({idx})\n{rotations[idx]}")
 print(f"Translation ({idx})\n{translations[idx]}")
 print(f"Spin rotation ({idx})\n{spin_rotations[idx]}")  # -> diag([1, 1, -1])

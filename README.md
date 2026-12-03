@@ -4,7 +4,7 @@
 [![PyPI version](https://badge.fury.io/py/spinspg.svg)](https://badge.fury.io/py/spinspg)
 ![PyPI - Downloads](https://img.shields.io/pypi/dm/spinspg)
 
-`spinspg` is a Python package for detecting spin space group on top of `spglib`
+`spinspg` detects spin space groups using moyopy for crystal symmetry.
 
 - Document(latest): <https://spinspg.readthedocs.io/en/latest/>
 - GitHub: <https://github.com/spglib/spinspg>
@@ -52,7 +52,7 @@ sog, rotations, translations, spin_rotations = get_spin_symmetry(lattice, positi
 print(f"Spin-only group: {sog}")  # COLLINEAR(axis=[0. 0. 1.])
 
 # Some operations have nontrivial spin rotations
-idx = 2
+idx = next(i for i, rotation in enumerate(spin_rotations) if rotation[2, 2] < 0)
 print(f"Rotation ({idx})\n{rotations[idx]}")
 print(f"Translation ({idx})\n{translations[idx]}")
 print(f"Spin rotation ({idx})\n{spin_rotations[idx]}")  # -> diag([1, 1, -1])
@@ -66,7 +66,9 @@ pip install spinspg
 
 ## How to cite spinspg
 
-If you use `spinspg` in your research, please cite both [Spglib](https://spglib.readthedocs.io/en/latest/) and the subsequent paper:
+If you use `spinspg` in your research, please cite the symmetry backend
+([moyo](https://doi.org/10.6084/m9.figshare.31081162.v1) by default, or [Spglib](https://spglib.readthedocs.io/en/latest/)
+when you select `backend="spglib"`) and the following paper:
 
 ```
 @article{spinspg,

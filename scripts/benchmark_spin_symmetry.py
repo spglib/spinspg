@@ -30,7 +30,7 @@ import spinspg
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--backend", choices=["spglib", "moyopy"], default="spglib")
+    parser.add_argument("--backend", choices=["moyopy", "spglib"], default="moyopy")
     parser.add_argument("--frames", type=int, default=256)
     parser.add_argument("--repeats", type=int, default=5)
     parser.add_argument("--output", type=Path, required=True)
@@ -80,7 +80,7 @@ def main():
         "environment": {
             "platform": platform.platform(),
             "python": platform.python_version(),
-            **{name: version(name) for name in ["numpy", "spglib", "moyopy", "spinspg"]},
+            **{name: version(name) for name in ["numpy", args.backend, "spinspg"]},
         },
         "backend": args.backend,
         "frames": args.frames,

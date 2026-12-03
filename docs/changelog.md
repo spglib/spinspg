@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Use moyopy for point-group identification and as the default crystal symmetry
+  backend. The optional `spglib` extra supports explicit `backend="spglib"` calls.
 - Vectorize permutation composition, group site-matching candidates by species,
   batch rotation checks, and reduce overhead in collinear spin comparisons.
 - Reject incomplete site permutations instead of allowing unmatched site indices.
