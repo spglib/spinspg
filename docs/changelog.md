@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add support for Python 3.14.
 - Drop support for Python 3.10.
 - Vectorize permutation composition, group site-matching candidates by species,
   batch rotation checks, and reduce overhead in collinear spin comparisons.
