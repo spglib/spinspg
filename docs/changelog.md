@@ -2,11 +2,23 @@
 
 ## [v0.5.0](https://github.com/spglib/spinspg/compare/v0.4.0...v0.5.0) - 2026-12-03
 
-### 🐞 Bug fixes
-- Fix false positives in coplanar spin-only membership by @lan496 in https://github.com/spglib/spinspg/pull/56
+### Bug fixes
+
+- For coplanar magnetic moments, `SpinOnlyGroup.contain` now rejects a reflection
+  through the spin plane followed by a rotation that moves the moments beyond
+  tolerance. For example, at `atol=1e-5`, it previously accepted an extra
+  rotation of 0.001 radians about the plane normal. The reflection itself still
+  belongs to the group. [PR #56](https://github.com/spglib/spinspg/pull/56)
+
 ### Other changes
-- Update the changelog and group Renovate release notes by @lan496 in https://github.com/spglib/spinspg/pull/54
-- Switch from spglib to moyopy and remove the backend argument by @lan496 in https://github.com/spglib/spinspg/pull/40
+
+- Spin symmetry searches and point-group identification now use moyopy. This
+  change removes the spglib dependency and requires moyopy 0.22.3 or newer
+  and spgrep 0.9.0 or newer.
+- Remove the `backend` argument from calls to `get_spin_symmetry` and
+  `get_symmetry_with_cell`. When running the benchmark, omit `--backend`.
+  See [PR #40](https://github.com/spglib/spinspg/pull/40).
+- Group Renovate updates in the release notes. [PR #54](https://github.com/spglib/spinspg/pull/54)
 
 ## v0.4.0 (3 Dec. 2026)
 
