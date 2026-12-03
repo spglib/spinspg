@@ -52,13 +52,10 @@ testing = [
     "pre-commit",
 ]
 docs = [
-    "importlib-metadata",
-    "sphinx",
-    "sphinx-autobuild",
-    "myst-parser",
-    "sphinx-book-theme",
-    "linkify-it-py",
-    "enum-tools[sphinx]",
+    "zensical>=0.0.58",
+    "mkdocstrings[python]",
+    # mkdocstrings 1.0.6 is the last Python 3.10 release (mkdocstrings/mkdocstrings#829).
+    "pymdown-extensions<12.2; python_version < '3.11'",
 ]
 dev = [
     "spinspg[testing]",
