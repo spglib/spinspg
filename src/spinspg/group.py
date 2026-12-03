@@ -64,10 +64,17 @@ def get_symmetry_with_cell(
 ) -> NonmagneticSymmetry:
     """Find spatial symmetry operations from nonmagnetic crystal structure."""
     if backend == "spglib":
-        dataset = get_symmetry_dataset((lattice, positions, numbers), symprec, angle_tolerance)
+        # spglib accepts NumPy arrays but annotates cell components as sequences.
+        dataset = get_symmetry_dataset(
+            (lattice, positions, numbers),  # ty: ignore[invalid-argument-type]
+            symprec,
+            angle_tolerance,
+        )
+        if dataset is None:
+            raise ValueError("spglib could not determine the symmetry dataset")
         rotations = dataset.rotations
         translations = dataset.translations
-        prim_lattice = dataset.primitive_lattice
+        prim_lattice = np.asarray(dataset.primitive_lattice, dtype=np.float64)
     elif backend == "moyopy":
         cell = Cell(basis=lattice.tolist(), positions=positions.tolist(), numbers=numbers.tolist())
         dataset = MoyoDataset(
@@ -116,7 +123,7 @@ def get_symmetry_with_cell(
         lattice,
         positions,
         numbers,
-        rotations=[np.eye(3) for _ in range(len(centerings))],
+        rotations=[identity] * len(centerings),
         translations=centerings,
         symprec=symprec,
     )
@@ -184,7 +191,7 @@ class SpinSpaceGroup:
     prim_lattice: NDArrayFloat
     spin_only_group: SpinOnlyGroup
     spin_translation_coset: list[SpinSymmetryOperation]
-    prim_centerings: NDArrayFloat
+    prim_centerings: list[NDArrayFloat]
     nontrivial_coset: list[SpinSymmetryOperation]
     transformation: NDArrayInt
 
@@ -238,7 +245,7 @@ def get_primitive_spin_symmetry(
 
     # Spin translation group search
     spin_translation_coset = []
-    found_stg_centerings = []  # type: ignore
+    found_stg_centerings = []
     for centering, perm in zip(
         nonmagnetic_symmetry.prim_centerings, nonmagnetic_symmetry.prim_centering_permutations
     ):
@@ -352,6 +359,7 @@ def purify_spin_rotation(
             return W
     elif spin_only_group.spin_only_group_type == SpinOnlyGroupType.COPLANAR:
         # normalizer of spin_only_group: infty/mm
+        assert spin_only_group.axis is not None
         mirror = _get_mirror_along_axis(spin_only_group.axis)
         if np.linalg.det(W) > 0:
             return W

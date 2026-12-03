@@ -9,6 +9,7 @@ def test_symmetry_permutations(fcc):
     lattice, positions, numbers, _ = fcc
     symprec = 1e-5
     dataset = get_symmetry_dataset((lattice, positions, numbers), symprec)
+    assert dataset is not None
     rotations = dataset.rotations
     translations = dataset.translations
     permutations = get_symmetry_permutations(

@@ -67,6 +67,7 @@ def test_spin_only_group(request, magmoms_type, sog_type, axis):
     sog = get_spin_only_group(magmoms, mag_symprec=1e-5)
     assert sog.spin_only_group_type == sog_type
     if axis is not None:
+        assert sog.axis is not None
         assert np.allclose(np.cross(sog.axis, axis), 0)
 
     # Test __str__

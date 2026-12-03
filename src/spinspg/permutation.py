@@ -9,6 +9,11 @@ import numpy as np
 from typing_extensions import Self
 
 if TYPE_CHECKING:
+    from collections.abc import Iterable
+    from typing import Any
+
+    from numpy.typing import NDArray
+
     from spinspg.utils import NDArrayFloat, NDArrayInt
 
 
@@ -35,8 +40,8 @@ def get_symmetry_permutations(
     lattice: NDArrayFloat,
     positions: NDArrayFloat,
     numbers: NDArrayInt,
-    rotations: NDArrayInt,
-    translations: NDArrayFloat,
+    rotations: Iterable[NDArray[np.signedinteger[Any]]],
+    translations: Iterable[NDArray[np.floating[Any]]],
     symprec: float,
 ) -> list[Permutation]:
     """Return site permutations in the same order as the supplied operations.

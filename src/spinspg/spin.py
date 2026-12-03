@@ -79,6 +79,7 @@ class SpinOnlyGroup:
             else:
                 return False
         elif self.spin_only_group_type == SpinOnlyGroupType.COLLINEAR:
+            assert self.axis is not None
             if (sign == 1) and is_parallel:
                 # ``linear`` is a rotation along self.axis
                 return True
