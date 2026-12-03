@@ -1,15 +1,4 @@
-```{toctree}
----
-caption: Contents
-hidden:
----
-   Introduction <self>
-   API Reference <api/api.md>
-   Change Log <changelog.md>
-   Development <development.md>
-   Index <genindex>
-```
+--8<-- "README.md"
 
-```{include} ../README.md
-:relative-docs: docs/
-```
+[api-reference]: api/api.md
+[change-log]: changelog.md

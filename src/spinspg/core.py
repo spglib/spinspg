@@ -29,7 +29,8 @@ def get_spin_symmetry(
 ) -> tuple[SpinOnlyGroup, NDArrayInt, NDArrayFloat, NDArrayFloat]:
     """Return spin symmetry operations of a given spin arrangement.
 
-    See :ref:`Spglib's document <spglib:py_variables_crystal_structure>` for how to specify the spin arrangement by ``lattice``, ``positions``, ``numbers``, and ``magmoms`` in details.
+    See the [Spglib cell conventions](https://spglib.readthedocs.io/en/stable/python-interface.html#crystal-structure-cell)
+    for the input lattice, positions, atomic species, and magnetic moments.
     With the returned spin symmetry operations, the ``i``-th spin symmetry operation maps point coordinates ``x`` to ``rotations[i] @ x + translations[i]`` and magnetic moment ``m`` to ``spin_rotations[i] @ m``.
 
     Parameters
@@ -43,15 +44,15 @@ def get_spin_symmetry(
     magmoms: array, (num_sites, 3)
         ``magmoms[i, :]`` is a magnetic moments at the ``i``-th site in Cartesian coordinates.
     symprec: float, default=1e-5
-        See :ref:`spglib:variables_symprec`.
+        See [Spglib's distance tolerance](https://spglib.readthedocs.io/en/stable/variable.html#symprec).
     mag_symprec: float | None
-        See :ref:`spglib:variables_mag_symprec`.
+        See [Spglib's magnetic tolerance](https://spglib.readthedocs.io/en/stable/variable.html#mag-symprec).
     angle_tolerance: float, default=-1
-        See :ref:`spglib:variables_angle_tolerance`.
+        See [Spglib's angle tolerance](https://spglib.readthedocs.io/en/stable/variable.html#angle-tolerance).
 
     Returns
     -------
-    spin_only_group: :class:`spin.SpinOnlyGroup`
+    spin_only_group: SpinOnlyGroup
         Spin-only group, which preserve the given spin arrangement with identity spatial operation.
     rotations: array[int], (num_sym, 3, 3)
         Rotation parts of spin symmetry operations w.r.t. ``lattice``.
