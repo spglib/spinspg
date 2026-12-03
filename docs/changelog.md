@@ -1,5 +1,14 @@
 # Change Log
 
+## [Unreleased](https://github.com/spglib/spinspg/compare/v0.4.0...main)
+
+- Spin symmetry searches and point-group identification now use moyopy. This
+  change removes the spglib dependency and requires moyopy 0.22.3 or newer
+  and spgrep 0.9.0 or newer.
+- Remove the `backend` argument from calls to `get_spin_symmetry` and
+  `get_symmetry_with_cell`. When running the benchmark, omit `--backend`.
+  See [PR #40](https://github.com/spglib/spinspg/pull/40).
+
 ## v0.4.0 (3 Dec. 2026)
 
 - Add support for Python 3.14.
