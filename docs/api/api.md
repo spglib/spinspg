@@ -2,27 +2,18 @@
 
 ## Core APIs
 
-```{eval-rst}
-    .. autofunction:: spinspg.get_spin_symmetry
-```
+::: spinspg.get_spin_symmetry
 
 ## Spin-only group
 
-```{eval-rst}
-    .. autoenum:: spinspg.spin.SpinOnlyGroupType
-```
+::: spinspg.spin.SpinOnlyGroupType
+    options:
+      members: [NONMAGNETIC, COLLINEAR, COPLANAR, NONCOPLANAR]
 
-```{eval-rst}
-    .. autoclass:: spinspg.spin.SpinOnlyGroup
-        :members:
-```
+::: spinspg.spin.SpinOnlyGroup
 
 ## Nontrivial spin point group
 
-```{eval-rst}
-    .. autofunction:: spinspg.pointgroup.get_pointgroup_representative_from_symbol
-```
+::: spinspg.pointgroup.get_pointgroup_representative_from_symbol
 
-```{eval-rst}
-    .. autofunction:: spinspg.pointgroup.get_pointgroup_representative
-```
+::: spinspg.pointgroup.get_pointgroup_representative

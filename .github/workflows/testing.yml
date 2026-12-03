@@ -46,12 +46,5 @@ jobs:
       with:
         enable-cache: true
         python-version: ${{ env.PYTHON_VERSION }}
-    - name: Install dependencies
-      run: |
-        sudo apt-get install -y pandoc
-    - name: Install
-      run: |
-        uv sync --extra docs
     - name: Build
-      run: |
-        sphinx-build docs docs_build
+      run: uv run --locked --no-dev --extra docs zensical build --clean --strict
