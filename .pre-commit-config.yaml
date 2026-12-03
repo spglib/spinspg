@@ -23,11 +23,15 @@ repos:
       - id: ruff
         args: [ "--fix", "--show-fixes"]
         types_or: [python, pyi]
-  - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.15.0
+  - repo: local
     hooks:
-    - id: mypy
-      exclude: ^docs/
+      - id: ty
+        name: ty check
+        entry: uv run --locked ty check
+        language: system
+        pass_filenames: false
+        files: ^(.*\.pyi?|pyproject\.toml|uv\.lock)$
+        exclude: ^docs/
   - repo: https://github.com/nbQA-dev/nbQA
     rev: 1.9.1
     hooks:

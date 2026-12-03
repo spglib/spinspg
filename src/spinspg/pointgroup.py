@@ -10,10 +10,12 @@ from spglib import get_pointgroup
 from spgrep.pointgroup import pg_dataset
 from spgrep.utils import is_integer_array, ndarray2d_to_integer_tuple
 
-from spinspg.permutation import Permutation
-
 if TYPE_CHECKING:
+    from collections.abc import Sequence
+
     from spinspg.utils import NDArrayFloat, NDArrayInt
+
+    RotationRow = tuple[int, int, int]
 
 # Representatives for a geometric crystal class. The first descriptions are chosen for "-42m", "32", "3m", "-3m" and "-6m2".
 # Choose unique axis c for "mm2".
@@ -1340,7 +1342,7 @@ SPIN_POINT_GROUP_TYPES = {
 
 def get_pointgroup_representative_from_symbol(
     symbol: str,
-) -> list[tuple[tuple[int, ...], ...]]:
+) -> list[tuple[RotationRow, RotationRow, RotationRow]]:
     """Return a representative of a given geometric crystal class.
 
     Parameters
@@ -1358,7 +1360,7 @@ def get_pointgroup_representative_from_symbol(
 
 def get_pointgroup_representative(
     prim_rotations: NDArrayInt,
-) -> tuple[str, NDArrayFloat, list[int]]:
+) -> tuple[str, NDArrayFloat, list[int] | NDArrayInt]:
     """Return representative of crystallographic point group.
 
     Parameters
@@ -1374,10 +1376,13 @@ def get_pointgroup_representative(
         transformation matrix.
         Let `std_rotations` be a representative of a crystallographic point group.
         The transformation `P` and mapping `mapping` satisfy `np.linalg.inv(P) @ prim_rotations[mapping[i]] @ P == std_rotations[i]`
-    mapping: list[int]
+    mapping: list[int] or array[int]
     """
     # P0^-1 @ prim_rotations @ P0 = matched
-    symbol, _, P0 = get_pointgroup(prim_rotations)
+    pointgroup = get_pointgroup(prim_rotations)
+    if pointgroup is None:
+        raise ValueError("spglib could not determine the point group")
+    symbol, _, P0 = pointgroup
     P0inv = np.linalg.inv(P0)
 
     def _match(symbol, matched):
@@ -1388,13 +1393,14 @@ def get_pointgroup_representative(
             mapping = [-1 for _ in range(order)]  # s.t. matched[mapping[i]] == std_rotations[i]
             for i, ri in enumerate(std_rotations):
                 try:
-                    j = matched.index(ri)  # type: ignore
+                    j = matched.index(ri)
                 except ValueError:
                     success = False
                     break
                 mapping[i] = j
             if success:
                 return idx, mapping
+        raise ValueError(f"No matching representative for point group {symbol}")
 
     matched = [ndarray2d_to_integer_tuple(P0inv @ r @ P0) for r in prim_rotations]
     idx, mapping = _match(symbol, matched)
@@ -1438,8 +1444,7 @@ def get_pointgroup_representative(
             ]
         )
         # Indices of two-fold rotations and mirrors are interchanged in -42m and -4m2
-        perm = Permutation(mapping) * Permutation([0, 1, 2, 3, 6, 7, 5, 4])
-        mapping = perm.permutation
+        mapping = np.asarray(mapping)[[0, 1, 2, 3, 6, 7, 5, 4]]
     elif symbol in ["32", "3m", "-3m", "-6m2"]:
         # 90 degree rotation in rhombohedral (hexagonal axis) and hexagonal
         P1 = np.array(
@@ -1451,8 +1456,7 @@ def get_pointgroup_representative(
         )
         if symbol == "-6m2":
             # Indices of two-fold rotations and mirrors are interchanged in -6m2 and -62m
-            perm = Permutation(mapping) * Permutation([0, 1, 2, 3, 4, 5, 9, 10, 11, 6, 7, 8])
-            mapping = perm.permutation
+            mapping = np.asarray(mapping)[[0, 1, 2, 3, 4, 5, 9, 10, 11, 6, 7, 8]]
     else:
         raise ValueError("Unknown point group representative.")
 
@@ -1506,7 +1510,9 @@ POINT_GROUP_TABLES = {
 }
 
 
-def get_integer_point_group(prim_rotations: NDArrayFloat) -> tuple[NDArrayFloat, NDArrayInt]:
+def get_integer_point_group(
+    prim_rotations: Sequence[NDArrayFloat] | NDArrayFloat,
+) -> tuple[NDArrayFloat, list[NDArrayInt]]:
     """Transform subgroup of orthgonal group O(3) to integer matrices.
 
     Implement algorithm presented in "R. W. Grosse-Kunstleve. Algorithms for deriving crystallographic space-group information. Acta Cryst. A, 55, 383-395 (1999)".
@@ -1567,7 +1573,7 @@ def get_integer_point_group(prim_rotations: NDArrayFloat) -> tuple[NDArrayFloat,
                 axes.append((axis, rot_prop))
                 break
 
-        distinct_axes = []  # type: ignore
+        distinct_axes = []
         for axis, rot_prop in axes:
             unique = True
             for other, _ in distinct_axes:
@@ -1594,7 +1600,7 @@ def get_integer_point_group(prim_rotations: NDArrayFloat) -> tuple[NDArrayFloat,
                 axes.append(np.real(axis))
                 axes.append(np.imag(axis))
 
-        distinct_axes = []  # type: ignore
+        distinct_axes = []
         for axis in axes:
             if np.allclose(axis, 0):
                 continue
@@ -1636,6 +1642,7 @@ def get_integer_point_group(prim_rotations: NDArrayFloat) -> tuple[NDArrayFloat,
             if np.isclose(np.inner(axis, primary), 0):
                 secondary = axis
                 break
+        assert secondary is not None
         tertiary = rot_primary @ secondary
     elif laue_class in ["-3", "6/m"]:
         primaries = _get_parallel_axes(3)
@@ -1651,6 +1658,7 @@ def get_integer_point_group(prim_rotations: NDArrayFloat) -> tuple[NDArrayFloat,
             if np.isclose(np.inner(axis, primary), 0):
                 secondary = axis
                 break
+        assert secondary is not None
         tertiary = rot_primary @ secondary
     elif laue_class == "m-3":
         primaries = _get_parallel_axes(3)

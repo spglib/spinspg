@@ -20,7 +20,7 @@ def get_automorphism_permutation(group, g):
     assert set(conjugated_group) == set(group)
     mapping = [-1 for _ in range(len(group))]
     for i, hi in enumerate(group):
-        j = conjugated_group.index(hi)  # type: ignore
+        j = conjugated_group.index(hi)
         mapping[j] = i
 
     return mapping

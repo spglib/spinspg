@@ -24,6 +24,8 @@ jobs:
     - name: Install
       run: |
         uv sync --extra testing
+    - name: Check types
+      run: uv run --locked ty check
     - name: Test with pytest
       run: |
         uv run pytest -v --cov=spinspg --cov-report=xml tests/

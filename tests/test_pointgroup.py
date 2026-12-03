@@ -36,7 +36,7 @@ def test_spin_point_group_table():
     for symbol_R, datum_R in SPIN_POINT_GROUP_TYPES.items():
         R = get_pointgroup_representative_from_symbol(symbol_R)
         generator_R = [R[i] for i in POINT_GROUP_GENERATORS[symbol_R]]
-        for symbol_r, datum_R_r in datum_R.items():  # type: ignore
+        for symbol_r, datum_R_r in datum_R.items():
             for symbol_B, datum_R_r_B in datum_R_r.items():
                 B = get_pointgroup_representative_from_symbol(symbol_B)
                 for number, mapping in datum_R_r_B:
@@ -47,7 +47,9 @@ def test_spin_point_group_table():
                     R2 = list({rot for _, rot in spg})
                     B2 = list({srot for srot, _ in spg})
                     r2 = [rot for srot, rot in spg if srot == ((1, 0, 0), (0, 1, 0), (0, 0, 1))]
-                    symbol_r2, _, _ = get_pointgroup(r2)
+                    pointgroup = get_pointgroup(r2)
+                    assert pointgroup is not None
+                    symbol_r2, _, _ = pointgroup
 
                     assert len(spg) == len(R)
                     assert set(R2) == set(R)
@@ -170,6 +172,7 @@ def test_get_integer_point_group_3m():
 )
 def test_get_integer_point_group(hall_number, pointgroup_international):
     symmetry = get_symmetry_from_database(hall_number)
+    assert symmetry is not None
     rotations_expect = symmetry["rotations"]
 
     # Generate random orthogonal matrix

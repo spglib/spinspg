@@ -466,7 +466,7 @@ def main():
 
     for symbol_R, datum_R in SPIN_POINT_GROUP_TYPES.items():
         new_R = True
-        for symbol_r, datum_R_r in datum_R.items():  # type: ignore
+        for symbol_r, datum_R_r in datum_R.items():
             new_r = True
             for symbol_B, datum_R_r_B in datum_R_r.items():
                 new_B = True

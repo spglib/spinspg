@@ -69,7 +69,10 @@ dev = [
 ]
 
 [dependency-groups]
-dev = [ "spinspg[dev]" ]
+dev = [
+    "spinspg[dev]",
+    "ty~=1.0",
+]
 
 ###############################################################################
 # Setuptools
@@ -107,8 +110,5 @@ ignore = [
     "W605",
 ]
 
-[tool.mypy]
-exclude = [
-  'docs',
-]
-warn_no_return = false
+[tool.ty.src]
+exclude = ["docs"]

@@ -58,6 +58,7 @@ def test_spin_space_group_rutile(rutile, backend: SYMMETRY_FINDER_BACKEND):
     ssg = get_primitive_spin_symmetry(ns, magmoms, symprec)
 
     assert ssg.spin_only_group.spin_only_group_type == SpinOnlyGroupType.COLLINEAR
+    assert ssg.spin_only_group.axis is not None
     assert np.allclose(np.cross(ssg.spin_only_group.axis, [0, 0, 1]), 0)
     assert len(ssg.spin_translation_coset) == 1
     assert len(ssg.prim_centerings) == 1
@@ -91,6 +92,7 @@ def test_spin_space_groups(
     ssg = get_primitive_spin_symmetry(ns, magmoms, symprec)
 
     assert ssg.spin_only_group.spin_only_group_type == spin_only_group_type
+    assert ssg.spin_only_group.axis is not None
     assert np.allclose(np.cross(ssg.spin_only_group.axis, axis), 0)
 
     num_sym = (
@@ -99,6 +101,7 @@ def test_spin_space_groups(
         * np.around(np.abs(np.linalg.det(ssg.transformation))).astype(int)
     )
     mag_symmetry = get_magnetic_symmetry((lattice, positions, numbers, magmoms), symprec=symprec)
+    assert mag_symmetry is not None
     assert num_sym >= len(mag_symmetry["rotations"])
 
 
@@ -111,6 +114,7 @@ def test_get_spin_symmetry(rutile, mag_symprec: float | None, backend: SYMMETRY_
     )
 
     assert sog.spin_only_group_type == SpinOnlyGroupType.COLLINEAR
+    assert sog.axis is not None
     assert np.allclose(np.cross(sog.axis, [0, 0, 1]), 0)  # parallel to [0, 0, 1]
 
     identity = np.eye(3)

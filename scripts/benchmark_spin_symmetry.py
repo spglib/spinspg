@@ -56,18 +56,23 @@ def main():
     fields[:, 0, 2] = 2.5 * np.cos(angles)
     fields[:, 1] = -fields[:, 0]
     cells = [lattice * scale for scale in np.linspace(0.9, 1.1, args.frames)]
-    options = dict(symprec=1e-3, backend=args.backend)
 
     def repeated():
         for moments in fields:
-            spinspg.get_spin_symmetry(lattice, positions, numbers, moments, **options)
+            spinspg.get_spin_symmetry(
+                lattice, positions, numbers, moments, symprec=1e-3, backend=args.backend
+            )
 
     def cold():
         for cell, moments in zip(cells, fields):
-            spinspg.get_spin_symmetry(cell, positions, numbers, moments, **options)
+            spinspg.get_spin_symmetry(
+                cell, positions, numbers, moments, symprec=1e-3, backend=args.backend
+            )
 
     start = perf_counter()
-    spinspg.get_spin_symmetry(lattice, positions, numbers, fields[0], **options)
+    spinspg.get_spin_symmetry(
+        lattice, positions, numbers, fields[0], symprec=1e-3, backend=args.backend
+    )
     representative = perf_counter() - start
     print(f"Representative search: {representative * 1e3:.3f} ms")
     print(f"Estimated time per {args.frames}-frame pass: {representative * args.frames:.2f} s")
