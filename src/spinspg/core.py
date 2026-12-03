@@ -26,7 +26,12 @@ def get_spin_symmetry(
     mag_symprec: float | None = None,
     angle_tolerance: float = -1.0,
     backend: SYMMETRY_FINDER_BACKEND = "spglib",
-) -> tuple[SpinOnlyGroup, NDArrayInt, NDArrayFloat, NDArrayFloat]:
+) -> tuple[
+    SpinOnlyGroup,
+    np.ndarray[tuple[int, int, int], np.dtype[np.int_]],
+    np.ndarray[tuple[int, int], np.dtype[np.float64]],
+    np.ndarray[tuple[int, int, int], np.dtype[np.float64]],
+]:
     """Return spin symmetry operations of a given spin arrangement.
 
     See the [Spglib cell conventions](https://spglib.readthedocs.io/en/stable/python-interface.html#crystal-structure-cell)
