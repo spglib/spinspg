@@ -1,6 +1,6 @@
 # Change Log
 
-## Unreleased
+## v0.4.0 (3 Dec. 2026)
 
 - Add support for Python 3.14.
 - Drop support for Python 3.10.
