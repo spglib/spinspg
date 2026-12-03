@@ -2,7 +2,13 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
-from spglib import get_pointgroup, get_symmetry_from_database
+from moyopy import (
+    ArithmeticCrystalClass,
+    HallSymbolEntry,
+    PointGroup,
+    Setting,
+    operations_from_number,
+)
 from spgrep.pointgroup import pg_dataset
 from spgrep.utils import is_integer_array
 
@@ -47,9 +53,10 @@ def test_spin_point_group_table():
                     R2 = list({rot for _, rot in spg})
                     B2 = list({srot for srot, _ in spg})
                     r2 = [rot for srot, rot in spg if srot == ((1, 0, 0), (0, 1, 0), (0, 0, 1))]
-                    pointgroup = get_pointgroup(r2)
-                    assert pointgroup is not None
-                    symbol_r2, _, _ = pointgroup
+                    pointgroup = PointGroup(np.asarray(r2).tolist())
+                    symbol_r2 = ArithmeticCrystalClass(
+                        pointgroup.arithmetic_number
+                    ).geometric_crystal_class
 
                     assert len(spg) == len(R)
                     assert set(R2) == set(R)
@@ -94,6 +101,32 @@ def test_get_pointgroup_representative(symbol, idx):
         assert is_integer_array(ri_actual)
         ri_actual = np.around(ri_actual).astype(int)
         assert np.allclose(ri_actual, pg_std[i])
+
+
+@pytest.mark.parametrize("number", [25, 35, 38, 42, 44])  # Pmm2, Cmm2, Amm2, Fmm2, Imm2
+def test_mm2_conventional_axis_from_primitive_cell(number):
+    rotations = np.array(operations_from_number(number, primitive=True).rotations)
+    symbol, transform, mapping = get_pointgroup_representative(rotations)
+    assert symbol == "mm2"
+    standard = get_pointgroup_representative_from_symbol(symbol)
+    np.testing.assert_allclose(
+        np.linalg.inv(transform) @ rotations[mapping] @ transform, standard, atol=1e-10
+    )
+
+
+def test_pointgroup_representative_in_sheared_fcc_primitive_basis():
+    standard = np.asarray(get_pointgroup_representative_from_symbol("m-3m"))
+    primitive = np.array([[0, 1, 1], [1, 0, 1], [1, 1, 0]]) / 2
+    shear = np.array([[1, 2, 1], [0, 1, 3], [0, 0, 1]])
+    basis = primitive @ shear
+    rotations = np.rint(np.linalg.inv(basis) @ standard @ basis).astype(int)
+
+    symbol, transform, mapping = get_pointgroup_representative(rotations)
+    assert symbol == "m-3m"
+    assert sorted(mapping) == list(range(len(standard)))
+    np.testing.assert_allclose(
+        np.linalg.inv(transform) @ rotations[mapping] @ transform, standard, atol=1e-10
+    )
 
 
 def test_get_integer_point_group_3m():
@@ -171,9 +204,10 @@ def test_get_integer_point_group_3m():
     ],
 )
 def test_get_integer_point_group(hall_number, pointgroup_international):
-    symmetry = get_symmetry_from_database(hall_number)
-    assert symmetry is not None
-    rotations_expect = symmetry["rotations"]
+    operations = operations_from_number(
+        HallSymbolEntry(hall_number).number, setting=Setting.hall_number(hall_number)
+    )
+    rotations_expect = np.array(operations.rotations)
 
     # Generate random orthogonal matrix
     np.random.seed(0)

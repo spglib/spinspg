@@ -1,10 +1,8 @@
 import numpy as np
 import pytest
-from spglib import get_magnetic_symmetry
 
 from spinspg.core import get_spin_symmetry
 from spinspg.group import (
-    SYMMETRY_FINDER_BACKEND,
     get_primitive_spin_symmetry,
     get_symmetry_with_cell,
     purify_spin_rotation,
@@ -13,30 +11,43 @@ from spinspg.spin import SpinOnlyGroup, SpinOnlyGroupType
 from spinspg.utils import NDArrayFloat
 
 
-@pytest.mark.parametrize("backend", ["spglib", "moyopy"])
-def test_get_symmetry_with_cell(fcc, backend: SYMMETRY_FINDER_BACKEND):
+def test_get_symmetry_with_cell(fcc):
     lattice, positions, numbers, _ = fcc
-    symmetry = get_symmetry_with_cell(lattice, positions, numbers, 1e-5, -1, backend=backend)
+    symmetry = get_symmetry_with_cell(lattice, positions, numbers, 1e-5, -1)
     assert symmetry.prim_rotations.shape == (48, 3, 3)
     assert symmetry.prim_centerings.shape == (4, 3)
 
 
-@pytest.mark.parametrize("backend", ["spglib", "moyopy"])
-def test_spin_space_group_fcc(fcc, backend: SYMMETRY_FINDER_BACKEND):
+def test_distorted_primitive_basis_reconstructs_input_cell(fcc):
+    lattice, positions, numbers, _ = fcc
+    lattice = lattice.copy()
+    lattice[1, 0] += 1e-5
+    symmetry = get_symmetry_with_cell(lattice, positions, numbers, 1e-3, -1)
+    assert len(symmetry.prim_rotations) == 48
+    np.testing.assert_allclose(
+        symmetry.transformation.T @ symmetry.prim_lattice, lattice, atol=1e-12
+    )
+
+
+def test_backend_argument_is_rejected(fcc):
+    with pytest.raises(TypeError, match="unexpected keyword argument 'backend'"):
+        get_spin_symmetry(*fcc, backend="moyopy")  # ty: ignore[unknown-argument]
+
+
+def test_spin_space_group_fcc(fcc):
     lattice, positions, numbers, magmoms = fcc
     symprec = 1e-5
-    ns = get_symmetry_with_cell(lattice, positions, numbers, symprec, -1, backend=backend)
+    ns = get_symmetry_with_cell(lattice, positions, numbers, symprec, -1)
     ssg = get_primitive_spin_symmetry(ns, magmoms, symprec)
 
     assert ssg.spin_only_group.spin_only_group_type == SpinOnlyGroupType.COPLANAR
     assert len(ssg.spin_translation_coset) == 2
 
 
-@pytest.mark.parametrize("backend", ["spglib", "moyopy"])
-def test_spin_space_group_kagome(layer_triangular_kagome, backend: SYMMETRY_FINDER_BACKEND):
+def test_spin_space_group_kagome(layer_triangular_kagome):
     lattice, positions, numbers, magmoms = layer_triangular_kagome
     symprec = 1e-5
-    ns = get_symmetry_with_cell(lattice, positions, numbers, symprec, -1, backend=backend)
+    ns = get_symmetry_with_cell(lattice, positions, numbers, symprec, -1)
     ssg = get_primitive_spin_symmetry(ns, magmoms, symprec)
 
     assert ssg.spin_only_group.spin_only_group_type == SpinOnlyGroupType.COPLANAR
@@ -50,11 +61,10 @@ def test_spin_space_group_kagome(layer_triangular_kagome, backend: SYMMETRY_FIND
     assert len(ssg.nontrivial_coset) == 24  # 6/mmm
 
 
-@pytest.mark.parametrize("backend", ["spglib", "moyopy"])
-def test_spin_space_group_rutile(rutile, backend: SYMMETRY_FINDER_BACKEND):
+def test_spin_space_group_rutile(rutile):
     lattice, positions, numbers, magmoms = rutile
     symprec = 1e-5
-    ns = get_symmetry_with_cell(lattice, positions, numbers, symprec, -1, backend=backend)
+    ns = get_symmetry_with_cell(lattice, positions, numbers, symprec, -1)
     ssg = get_primitive_spin_symmetry(ns, magmoms, symprec)
 
     assert ssg.spin_only_group.spin_only_group_type == SpinOnlyGroupType.COLLINEAR
@@ -74,21 +84,18 @@ def test_spin_space_group_rutile(rutile, backend: SYMMETRY_FINDER_BACKEND):
 
 
 @pytest.mark.parametrize(
-    "testcase,spin_only_group_type,axis",
+    "testcase,spin_only_group_type,axis,magnetic_order",
     [
-        ("Cr_in_Cr2O3", SpinOnlyGroupType.COLLINEAR, [1, 0, 0]),
-        ("Pr_in_PrScSb", SpinOnlyGroupType.COLLINEAR, [0, 0, 1]),
-        ("Mn_in_Mn3ReO6", SpinOnlyGroupType.COPLANAR, [0, 0, 1]),
-        ("Ni_in_NiTa2O6", SpinOnlyGroupType.COLLINEAR, [1, -1, 0]),
+        ("Cr_in_Cr2O3", SpinOnlyGroupType.COLLINEAR, [1, 0, 0], 24),
+        ("Pr_in_PrScSb", SpinOnlyGroupType.COLLINEAR, [0, 0, 1], 32),
+        ("Mn_in_Mn3ReO6", SpinOnlyGroupType.COPLANAR, [0, 0, 1], 8),
+        ("Ni_in_NiTa2O6", SpinOnlyGroupType.COLLINEAR, [1, -1, 0], 128),
     ],
 )
-@pytest.mark.parametrize("backend", ["spglib", "moyopy"])
-def test_spin_space_groups(
-    request, testcase, spin_only_group_type, axis, backend: SYMMETRY_FINDER_BACKEND
-):
+def test_spin_space_groups(request, testcase, spin_only_group_type, axis, magnetic_order):
     lattice, positions, numbers, magmoms = request.getfixturevalue(testcase)
     symprec = 1e-5
-    ns = get_symmetry_with_cell(lattice, positions, numbers, symprec, -1, backend=backend)
+    ns = get_symmetry_with_cell(lattice, positions, numbers, symprec, -1)
     ssg = get_primitive_spin_symmetry(ns, magmoms, symprec)
 
     assert ssg.spin_only_group.spin_only_group_type == spin_only_group_type
@@ -100,17 +107,15 @@ def test_spin_space_groups(
         * len(ssg.spin_translation_coset)
         * np.around(np.abs(np.linalg.det(ssg.transformation))).astype(int)
     )
-    mag_symmetry = get_magnetic_symmetry((lattice, positions, numbers, magmoms), symprec=symprec)
-    assert mag_symmetry is not None
-    assert num_sym >= len(mag_symmetry["rotations"])
+    # Spin symmetry contains all magnetic space-group operations of the input cell.
+    assert num_sym >= magnetic_order
 
 
 @pytest.mark.parametrize("mag_symprec", [1e-5, None])
-@pytest.mark.parametrize("backend", ["spglib", "moyopy"])
-def test_get_spin_symmetry(rutile, mag_symprec: float | None, backend: SYMMETRY_FINDER_BACKEND):
+def test_get_spin_symmetry(rutile, mag_symprec: float | None):
     lattice, positions, numbers, magmoms = rutile
     sog, rotations, translations, spin_rotations = get_spin_symmetry(
-        lattice, positions, numbers, magmoms, mag_symprec=mag_symprec, backend=backend
+        lattice, positions, numbers, magmoms, mag_symprec=mag_symprec
     )
 
     assert sog.spin_only_group_type == SpinOnlyGroupType.COLLINEAR

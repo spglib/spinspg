@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from spglib import get_symmetry_dataset
+from moyopy import operations_from_number
 
 from spinspg.permutation import Permutation, get_symmetry_permutations, is_overlap_with_origin
 
@@ -8,10 +8,9 @@ from spinspg.permutation import Permutation, get_symmetry_permutations, is_overl
 def test_symmetry_permutations(fcc):
     lattice, positions, numbers, _ = fcc
     symprec = 1e-5
-    dataset = get_symmetry_dataset((lattice, positions, numbers), symprec)
-    assert dataset is not None
-    rotations = dataset.rotations
-    translations = dataset.translations
+    operations = operations_from_number(225)  # Conventional Fm-3m cell
+    rotations = np.array(operations.rotations)
+    translations = np.array(operations.translations)
     permutations = get_symmetry_permutations(
         lattice, positions, numbers, rotations, translations, symprec
     )

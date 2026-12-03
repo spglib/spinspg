@@ -6,11 +6,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from spinspg.group import (
-    SYMMETRY_FINDER_BACKEND,
-    get_primitive_spin_symmetry,
-    get_symmetry_with_cell,
-)
+from spinspg.group import get_primitive_spin_symmetry, get_symmetry_with_cell
 
 if TYPE_CHECKING:
     from spinspg.spin import SpinOnlyGroup
@@ -25,7 +21,6 @@ def get_spin_symmetry(
     symprec: float = 1e-5,
     mag_symprec: float | None = None,
     angle_tolerance: float = -1.0,
-    backend: SYMMETRY_FINDER_BACKEND = "spglib",
 ) -> tuple[
     SpinOnlyGroup,
     np.ndarray[tuple[int, int, int], np.dtype[np.int_]],
@@ -34,8 +29,6 @@ def get_spin_symmetry(
 ]:
     """Return spin symmetry operations of a given spin arrangement.
 
-    See the [Spglib cell conventions](https://spglib.readthedocs.io/en/stable/python-interface.html#crystal-structure-cell)
-    for the input lattice, positions, atomic species, and magnetic moments.
     With the returned spin symmetry operations, the ``i``-th spin symmetry operation maps point coordinates ``x`` to ``rotations[i] @ x + translations[i]`` and magnetic moment ``m`` to ``spin_rotations[i] @ m``.
 
     Parameters
@@ -49,11 +42,11 @@ def get_spin_symmetry(
     magmoms: array, (num_sites, 3)
         ``magmoms[i, :]`` is a magnetic moments at the ``i``-th site in Cartesian coordinates.
     symprec: float, default=1e-5
-        See [Spglib's distance tolerance](https://spglib.readthedocs.io/en/stable/variable.html#symprec).
+        Cartesian distance tolerance in the same units as the lattice vectors.
     mag_symprec: float | None
-        See [Spglib's magnetic tolerance](https://spglib.readthedocs.io/en/stable/variable.html#mag-symprec).
+        Tolerance for differences between magnetic moments. Defaults to ``symprec``.
     angle_tolerance: float, default=-1
-        See [Spglib's angle tolerance](https://spglib.readthedocs.io/en/stable/variable.html#angle-tolerance).
+        Angular tolerance in degrees. The default uses moyopy's automatic tolerance.
 
     Returns
     -------
@@ -67,9 +60,7 @@ def get_spin_symmetry(
         Spin rotation parts of spin symmetry operations in Cartesian coordinates.
 
     """
-    ns = get_symmetry_with_cell(
-        lattice, positions, numbers, symprec, angle_tolerance, backend=backend
-    )
+    ns = get_symmetry_with_cell(lattice, positions, numbers, symprec, angle_tolerance)
     ssg = get_primitive_spin_symmetry(
         ns, magmoms, mag_symprec=mag_symprec if mag_symprec is not None else symprec
     )

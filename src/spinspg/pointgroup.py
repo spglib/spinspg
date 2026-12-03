@@ -6,7 +6,7 @@ from collections import deque
 from typing import TYPE_CHECKING
 
 import numpy as np
-from spglib import get_pointgroup
+from moyopy import HallSymbolEntry, SpaceGroup, SpaceGroupType
 from spgrep.pointgroup import pg_dataset
 from spgrep.utils import is_integer_array, ndarray2d_to_integer_tuple
 
@@ -1378,11 +1378,22 @@ def get_pointgroup_representative(
         The transformation `P` and mapping `mapping` satisfy `np.linalg.inv(P) @ prim_rotations[mapping[i]] @ P == std_rotations[i]`
     mapping: list[int] or array[int]
     """
-    # P0^-1 @ prim_rotations @ P0 = matched
-    pointgroup = get_pointgroup(prim_rotations)
-    if pointgroup is None:
-        raise ValueError("spglib could not determine the point group")
-    symbol, _, P0 = pointgroup
+    # A point group with zero translations defines a symmorphic space group.
+    # Its Hall setting gives the conventional axes, including the centering
+    # transformation for a point group supplied in a primitive basis.
+    rotations = np.asarray(prim_rotations)
+    # Averaging the Euclidean metric over the group gives an invariant lattice
+    # metric. Its Cholesky factor supplies row vectors for moyopy's basis reduction.
+    metric = np.mean(rotations.transpose(0, 2, 1) @ rotations, axis=0)
+    group = SpaceGroup(
+        rotations.tolist(),
+        np.zeros((len(rotations), 3)).tolist(),
+        basis=np.linalg.cholesky(metric).tolist(),
+    )
+    symbol = SpaceGroupType(group.number).geometric_crystal_class
+    P0 = (
+        np.asarray(group.linear, dtype=float) @ HallSymbolEntry(group.hall_number).centering.linear
+    )
     P0inv = np.linalg.inv(P0)
 
     def _match(symbol, matched):
@@ -1405,36 +1416,12 @@ def get_pointgroup_representative(
     matched = [ndarray2d_to_integer_tuple(P0inv @ r @ P0) for r in prim_rotations]
     idx, mapping = _match(symbol, matched)
 
-    # spglib.get_pointgroup does not return a transformation matrix to a unique matrix group
-    # for mm2, -42m, 32, 3m, -3m, and -6m2.
-    # See https://github.com/spglib/spglib/issues/164
+    # Convert alternate conventional settings to the representatives used by our tables.
     std_idx = POINT_GROUP_REPRESENTATIVES[symbol]
     if idx == std_idx:
         return symbol, P0, mapping
 
-    if symbol == "mm2":
-        # 90-degree rotation in orthorhombic
-        if idx == 0:
-            # unique axis a: bca -> abc
-            P1 = np.array(
-                [
-                    [0, 0, 1],
-                    [1, 0, 0],
-                    [0, 1, 0],
-                ]
-            )
-        elif idx == 1:
-            # unique axis b: a-cb -> abc
-            P1 = np.array(
-                [
-                    [1, 0, 0],
-                    [0, 0, -1],
-                    [0, 1, 0],
-                ]
-            )
-        else:
-            ValueError("Unreachable here!")
-    elif symbol == "-42m":
+    if symbol == "-42m":
         # 45-degree rotation in tetragonal
         P1 = np.array(
             [
@@ -1548,7 +1535,7 @@ def get_integer_point_group(
         lookup_table[mapping[rotation_type]] += 1
 
     laue_class = None
-    for _, (std_table, std_laue) in POINT_GROUP_TABLES.items():
+    for std_table, std_laue in POINT_GROUP_TABLES.values():
         if lookup_table == std_table:
             laue_class = std_laue
             break

@@ -30,7 +30,6 @@ import spinspg
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--backend", choices=["spglib", "moyopy"], default="spglib")
     parser.add_argument("--frames", type=int, default=256)
     parser.add_argument("--repeats", type=int, default=5)
     parser.add_argument("--output", type=Path, required=True)
@@ -59,20 +58,14 @@ def main():
 
     def repeated():
         for moments in fields:
-            spinspg.get_spin_symmetry(
-                lattice, positions, numbers, moments, symprec=1e-3, backend=args.backend
-            )
+            spinspg.get_spin_symmetry(lattice, positions, numbers, moments, symprec=1e-3)
 
     def cold():
         for cell, moments in zip(cells, fields):
-            spinspg.get_spin_symmetry(
-                cell, positions, numbers, moments, symprec=1e-3, backend=args.backend
-            )
+            spinspg.get_spin_symmetry(cell, positions, numbers, moments, symprec=1e-3)
 
     start = perf_counter()
-    spinspg.get_spin_symmetry(
-        lattice, positions, numbers, fields[0], symprec=1e-3, backend=args.backend
-    )
+    spinspg.get_spin_symmetry(lattice, positions, numbers, fields[0], symprec=1e-3)
     representative = perf_counter() - start
     print(f"Representative search: {representative * 1e3:.3f} ms")
     print(f"Estimated time per {args.frames}-frame pass: {representative * args.frames:.2f} s")
@@ -80,9 +73,9 @@ def main():
         "environment": {
             "platform": platform.platform(),
             "python": platform.python_version(),
-            **{name: version(name) for name in ["numpy", "spglib", "moyopy", "spinspg"]},
+            **{name: version(name) for name in ["numpy", "moyopy", "spinspg"]},
         },
-        "backend": args.backend,
+        "backend": "moyopy",
         "frames": args.frames,
         "repeats": args.repeats,
     }
