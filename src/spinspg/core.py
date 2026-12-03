@@ -53,7 +53,7 @@ def get_spin_symmetry(
 
     Returns
     -------
-    spin_only_group: :class:`spin.SpinOnlyGroup`
+    spin_only_group: SpinOnlyGroup
         Spin-only group, which preserve the given spin arrangement with identity spatial operation.
     rotations: array[int], (num_sym, 3, 3)
         Rotation parts of spin symmetry operations w.r.t. ``lattice``.

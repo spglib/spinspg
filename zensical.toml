@@ -1,0 +1,30 @@
+[project]
+site_name = "spinspg"
+site_url = "https://spinspg.readthedocs.io/en/latest/"
+repo_url = "https://github.com/spglib/spinspg"
+repo_name = "spglib/spinspg"
+copyright = "Copyright &copy; 2022, Kohei Shinohara"
+use_directory_urls = false
+watch = ["README.md"]
+nav = [
+    { Introduction = "index.md" },
+    { "API Reference" = "api/api.md" },
+    { "Change Log" = "changelog.md" },
+    { Development = "development.md" },
+]
+
+[project.markdown_extensions.pymdownx.snippets]
+check_paths = true
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["src"]
+
+[project.plugins.mkdocstrings.handlers.python.options]
+docstring_style = "numpy"
+members_order = "source"
+show_root_heading = true
+show_root_full_path = true
+separate_signature = true
+
+[project.plugins.redirects.redirect_maps]
+"genindex.md" = "api/api.md"

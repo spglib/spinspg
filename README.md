@@ -16,8 +16,8 @@
 
 ## Usage
 
-{func}`spinspg.get_spin_symmetry` returns spin symmetry operations of a given spin arrangement, analogous to Spglib's {ref}`spglib:py_get_magnetic_symmetry` for magnetic symmetry operations.
-For comprehensive output details, refer to [API documents](docs/api/api.md).
+`spinspg.get_spin_symmetry` returns spin symmetry operations of a given spin arrangement, analogous to Spglib's [`get_magnetic_symmetry`](https://spglib.readthedocs.io/en/stable/api/autodoc/spglib.html#spglib.get_magnetic_symmetry) for magnetic symmetry operations.
+For output details, see the [API reference][api-reference].
 
 ```python
 import numpy as np
@@ -88,8 +88,11 @@ when you select `backend="spglib"`) and the following paper:
 
 ## Change log
 
-See the [change log](docs/changelog.md) for recent changes.
+See the [change log][change-log] for recent changes.
 
 ## License
 
 `spinspg` is released under a BSD 3-clause license.
+
+[api-reference]: https://spinspg.readthedocs.io/en/latest/api/api.html
+[change-log]: https://spinspg.readthedocs.io/en/latest/changelog.html

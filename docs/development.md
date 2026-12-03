@@ -37,12 +37,14 @@ The rutile operation oracle and analytic FCC operation sets cover both backends,
 all four spin-only groups, and nonprimitive cells. Boundary tests preserve strict
 Cartesian site matching and both absolute and relative spin tolerances.
 
-## Compile documents
+## Preview and build the documentation
 
 ```shell
-sphinx-autobuild docs docs_build
-# open localhost:8000 in your browser
+uv run --locked --extra docs zensical serve
 ```
+
+Open <http://localhost:8000/> to preview edits. To build the site in `site/`, run
+`uv run --locked --extra docs zensical build --clean --strict`.
 
 ## Release
 
