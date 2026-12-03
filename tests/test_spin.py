@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from spinspg.spin import SpinOnlyGroupType, get_spin_only_group, solve_procrustes
+from spinspg.spin import SpinOnlyGroup, SpinOnlyGroupType, get_spin_only_group, solve_procrustes
 
 
 @pytest.fixture
@@ -103,6 +103,22 @@ def test_contain(request, magmoms_type, linear, expect):
     magmoms = request.getfixturevalue(magmoms_type)
     sog = get_spin_only_group(magmoms, mag_symprec=1e-5)
     assert sog.contain(linear) == expect
+
+
+def test_coplanar_membership_near_mirror():
+    group = SpinOnlyGroup.coplanar(np.array([0.0, 0.0, 1.0]))
+    angle = 0.001
+    c, s = np.cos(angle), np.sin(angle)
+    rotated_mirror = np.array([[c, -s, 0], [s, c, 0], [0, 0, -1]])
+    assert group.contain(np.diag([1, 1, -1]))
+    assert not group.contain(rotated_mirror, atol=1e-5)
+
+
+def test_coplanar_membership_with_tilted_plane():
+    # The plane x=y contains both moments. Its mirror exchanges x and y.
+    moments = np.array([[1.0, 1.0, 0.0], [0.0, 0.0, 1.0]])
+    group = get_spin_only_group(moments, mag_symprec=1e-5)
+    assert group.contain(np.array([[0, 1, 0], [1, 0, 0], [0, 0, 1]]))
 
 
 def test_solve_procrustes():
