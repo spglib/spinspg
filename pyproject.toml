@@ -13,7 +13,7 @@ description = "Python package for detecting spin space groups with moyopy"
 authors = [
     {name = "Kohei Shinohara", email = "kshinohara0508@gmail.com"},
 ]
-requires-python = ">=3.10.0"
+requires-python = ">=3.11"
 license = {file = "LICENSE"}
 classifiers = [
     # Full list: https://pypi.python.org/pypi?%3Aaction=list_classifiers
@@ -22,10 +22,10 @@ classifiers = [
     "License :: OSI Approved :: BSD License",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering :: Mathematics",
     "Topic :: Scientific/Engineering :: Physics",
 ]
@@ -33,7 +33,6 @@ dependencies = [
     "setuptools",
     "setuptools_scm",
     "wheel",
-    "typing_extensions",
     "numpy>=1.20.1",
     "hsnf>=0.3.15", # Hermite normal form
     "spgrep>=0.3.2",
@@ -55,8 +54,6 @@ testing = [
 docs = [
     "zensical>=0.0.58",
     "mkdocstrings[python]",
-    # mkdocstrings 1.0.6 is the last Python 3.10 release (mkdocstrings/mkdocstrings#829).
-    "pymdown-extensions<12.2; python_version < '3.11'",
 ]
 dev = [
     "spinspg[testing]",

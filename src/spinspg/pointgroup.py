@@ -1391,7 +1391,9 @@ def get_pointgroup_representative(
         basis=np.linalg.cholesky(metric).tolist(),
     )
     symbol = SpaceGroupType(group.number).geometric_crystal_class
-    P0 = np.asarray(group.linear) @ HallSymbolEntry(group.hall_number).centering.linear
+    P0 = (
+        np.asarray(group.linear, dtype=float) @ HallSymbolEntry(group.hall_number).centering.linear
+    )
     P0inv = np.linalg.inv(P0)
 
     def _match(symbol, matched):
@@ -1533,7 +1535,7 @@ def get_integer_point_group(
         lookup_table[mapping[rotation_type]] += 1
 
     laue_class = None
-    for _, (std_table, std_laue) in POINT_GROUP_TABLES.items():
+    for std_table, std_laue in POINT_GROUP_TABLES.values():
         if lookup_table == std_table:
             laue_class = std_laue
             break

@@ -26,7 +26,12 @@ def get_spin_symmetry(
     mag_symprec: float | None = None,
     angle_tolerance: float = -1.0,
     backend: SYMMETRY_FINDER_BACKEND = "moyopy",
-) -> tuple[SpinOnlyGroup, NDArrayInt, NDArrayFloat, NDArrayFloat]:
+) -> tuple[
+    SpinOnlyGroup,
+    np.ndarray[tuple[int, int, int], np.dtype[np.int_]],
+    np.ndarray[tuple[int, int], np.dtype[np.float64]],
+    np.ndarray[tuple[int, int, int], np.dtype[np.float64]],
+]:
     """Return spin symmetry operations of a given spin arrangement.
 
     With the returned spin symmetry operations, the ``i``-th spin symmetry operation maps point coordinates ``x`` to ``rotations[i] @ x + translations[i]`` and magnetic moment ``m`` to ``spin_rotations[i] @ m``.

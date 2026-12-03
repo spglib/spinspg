@@ -17,6 +17,9 @@ changelog:
     - title: 📔 Documentation
       labels:
         - documentation
+    - title: Renovate
+      labels:
+        - renovate
     - title: Other changes
       labels:
         - '*'
