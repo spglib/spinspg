@@ -2,6 +2,7 @@
     releaseBranch = main
     vPrefix = true
     versionFile = -
-    changelog = false
+    changelog = true
+    changelogFile = docs/changelog.md
     release = false
     template = .github/tagpr-release.md

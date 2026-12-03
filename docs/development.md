@@ -50,8 +50,10 @@ Open <http://localhost:8000/> to preview edits. To build the site in `site/`, ru
 
 On pushes to `main`, tagpr opens or updates a release pull request. The default
 version bump is a patch. Apply `tagpr:minor` or `tagpr:major` to the release PR
-to select a larger bump. Finalize the dated entry in
-[`docs/changelog.md`](changelog.md). A maintainer with write access must
+to select a larger bump. Review the entry that tagpr adds to the
+[changelog](changelog.md). The release workflow and tagpr use the categories in
+`.github/release.yaml`, including `Renovate` for PRs labeled `renovate`.
+A maintainer with write access must
 approve CI runs on the bot's PR. Merge the release PR when CI passes.
 
 After the merge, tagpr pushes the corresponding `vX.Y.Z` tag.
