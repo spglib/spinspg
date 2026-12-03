@@ -5,7 +5,7 @@
 ```shell
 git clone git@github.com:spglib/spinspg.git
 cd spinspg
-conda create -y -n spinspg python=3.10 pip
+conda create -y -n spinspg python=3.11 pip
 conda activate spinspg
 pip install -e ".[dev,docs]"
 pre-commit install
@@ -46,15 +46,13 @@ sphinx-autobuild docs docs_build
 
 ## Release
 
-```shell
-# Confirm the version number via `setuptools-scm`
-python -m setuptools_scm
+On pushes to `main`, tagpr opens or updates a release pull request. The default
+version bump is a patch. Apply `tagpr:minor` or `tagpr:major` to the release PR
+to select a larger bump. Finalize the dated entry in
+[`docs/changelog.md`](changelog.md). A maintainer with write access must
+approve CI runs on the bot's PR. Merge the release PR when CI passes.
 
-# Update changelog here
-vim docs/changelog.md
-
-# Push with tag
-git tag <next-version>
-git push origin main
-git push origin <next-version>
-```
+After the merge, tagpr pushes the corresponding `vX.Y.Z` tag.
+`setuptools-scm` derives the package version from that tag. **Prepare release**
+starts the existing package publication and GitHub Release workflows on the
+tag. If either workflow fails, rerun the failed job on that tag.
