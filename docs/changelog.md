@@ -8,6 +8,31 @@
   batch rotation checks, and reduce overhead in collinear spin comparisons.
 - Reject incomplete site permutations instead of allowing unmatched site indices.
 
+### Renovate
+
+- Update dependency fonttools to v4.60.2 [SECURITY] ([#21](https://github.com/spglib/spinspg/pull/21))
+- Update dependency msgpack to v1.2.3 [SECURITY] ([#24](https://github.com/spglib/spinspg/pull/24))
+- Update dependency virtualenv to v21 [SECURITY] ([#34](https://github.com/spglib/spinspg/pull/34))
+- Update dependency idna to v3.15 [SECURITY] ([#23](https://github.com/spglib/spinspg/pull/23))
+- Update dependency urllib3 to v2.8.0 [SECURITY] ([#27](https://github.com/spglib/spinspg/pull/27))
+- Update dependency soupsieve to v4 [SECURITY] ([#32](https://github.com/spglib/spinspg/pull/32))
+- Update dependency pygments to v2.20.0 [SECURITY] ([#25](https://github.com/spglib/spinspg/pull/25))
+- Update dependency requests to v2.33.0 [SECURITY] ([#26](https://github.com/spglib/spinspg/pull/26))
+- Update dependency certifi to v2026 [SECURITY] ([#28](https://github.com/spglib/spinspg/pull/28))
+- Update dependency starlette to v1 [SECURITY] ([#33](https://github.com/spglib/spinspg/pull/33))
+- Update dependency virtualenv to v21.14.13 [SECURITY] ([#38](https://github.com/spglib/spinspg/pull/38))
+- Migrate Renovate config ([#35](https://github.com/spglib/spinspg/pull/35))
+- Update dependency anyio to v4.14.2 [SECURITY] ([#22](https://github.com/spglib/spinspg/pull/22))
+- Update dependency setuptools to v84 [SECURITY] ([#31](https://github.com/spglib/spinspg/pull/31))
+- Pin dependencies ([#42](https://github.com/spglib/spinspg/pull/42))
+- Update dependency filelock to v4.2.1 [SECURITY] ([#29](https://github.com/spglib/spinspg/pull/29))
+- Update dependency pillow to v13 [SECURITY] ([#30](https://github.com/spglib/spinspg/pull/30))
+- Update softprops/action-gh-release action to v3 ([#50](https://github.com/spglib/spinspg/pull/50))
+- Update CI and devDependencies to v6 ([#48](https://github.com/spglib/spinspg/pull/48))
+- Update CI and devDependencies to v7 ([#49](https://github.com/spglib/spinspg/pull/49))
+- Update astral-sh/setup-uv action to v10 ([#45](https://github.com/spglib/spinspg/pull/45))
+- Lock file maintenance ([#51](https://github.com/spglib/spinspg/pull/51))
+
 ## v0.3.2 (29 Oct. 2025)
 
 -  Properly compare fractional-coordinate tolerance
