@@ -71,7 +71,7 @@ def get_symmetry_with_cell(
         )
         if dataset is None:
             raise ValueError("spglib could not determine the symmetry dataset")
-        rotations = dataset.rotations
+        rotations = np.asarray(dataset.rotations, dtype=np.int_)
         translations = dataset.translations
         prim_lattice = np.asarray(dataset.primitive_lattice, dtype=np.float64)
     elif backend == "moyopy":
@@ -94,7 +94,7 @@ def get_symmetry_with_cell(
     centerings = []
     found_rotations = set()
     identity = np.eye(3, dtype=np.int_)
-    for rot, trans in zip(rotations, translations):
+    for rot, trans in zip(rotations.reshape(-1, 3, 3), translations.reshape(-1, 3)):
         if np.array_equal(rot, identity):
             centerings.append(trans)
 
@@ -285,12 +285,13 @@ def get_primitive_spin_symmetry(
     nontrivial_coset = []
     # Batch the same is_integer_array comparison over the rotation candidates.
     rotations_prim = invtmat_stg @ nonmagnetic_symmetry.prim_rotations @ tmat_stg
+    rounded_rotations = np.around(rotations_prim).astype(np.int_).reshape(-1, 3, 3)
     compatible = np.all(
-        np.isclose(np.around(rotations_prim).astype(int), rotations_prim, rtol=1e-5, atol=1e-8),
+        np.isclose(rounded_rotations, rotations_prim, rtol=1e-5, atol=1e-8),
         axis=(1, 2),
     )
     for rot_prim, trans, perm, is_compatible in zip(
-        rotations_prim,
+        rounded_rotations,
         nonmagnetic_symmetry.prim_translations,
         nonmagnetic_symmetry.prim_permutations,
         compatible,
