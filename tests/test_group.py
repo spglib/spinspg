@@ -42,6 +42,15 @@ def test_missing_optional_spglib(fcc, monkeypatch):
         get_spin_symmetry(lattice, positions, numbers, moments, backend="spglib")
 
 
+def test_broken_spglib_import_preserves_missing_dependency(fcc, tmp_path, monkeypatch):
+    (tmp_path / "spglib.py").write_text("import missing_spglib_extension\n")
+    monkeypatch.syspath_prepend(tmp_path)
+    monkeypatch.delitem(sys.modules, "spglib", raising=False)
+    with pytest.raises(ModuleNotFoundError) as exc:
+        get_spin_symmetry(*fcc, backend="spglib")
+    assert exc.value.name == "missing_spglib_extension"
+
+
 @pytest.mark.parametrize("backend", ["spglib", "moyopy"])
 def test_spin_space_group_fcc(fcc, backend: SYMMETRY_FINDER_BACKEND):
     lattice, positions, numbers, magmoms = fcc

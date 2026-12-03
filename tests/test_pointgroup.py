@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
+from moyopy import operations_from_number
 from spglib import get_pointgroup, get_symmetry_from_database
 from spgrep.pointgroup import pg_dataset
 from spgrep.utils import is_integer_array
@@ -94,6 +95,17 @@ def test_get_pointgroup_representative(symbol, idx):
         assert is_integer_array(ri_actual)
         ri_actual = np.around(ri_actual).astype(int)
         assert np.allclose(ri_actual, pg_std[i])
+
+
+@pytest.mark.parametrize("number", [25, 35, 38, 42, 44])  # Pmm2, Cmm2, Amm2, Fmm2, Imm2
+def test_mm2_conventional_axis_from_primitive_cell(number):
+    rotations = np.array(operations_from_number(number, primitive=True).rotations)
+    symbol, transform, mapping = get_pointgroup_representative(rotations)
+    assert symbol == "mm2"
+    standard = get_pointgroup_representative_from_symbol(symbol)
+    np.testing.assert_allclose(
+        np.linalg.inv(transform) @ rotations[mapping] @ transform, standard, atol=1e-10
+    )
 
 
 def test_pointgroup_representative_in_sheared_fcc_primitive_basis():

@@ -1419,29 +1419,7 @@ def get_pointgroup_representative(
     if idx == std_idx:
         return symbol, P0, mapping
 
-    if symbol == "mm2":
-        # 90-degree rotation in orthorhombic
-        if idx == 0:
-            # unique axis a: bca -> abc
-            P1 = np.array(
-                [
-                    [0, 0, 1],
-                    [1, 0, 0],
-                    [0, 1, 0],
-                ]
-            )
-        elif idx == 1:
-            # unique axis b: a-cb -> abc
-            P1 = np.array(
-                [
-                    [1, 0, 0],
-                    [0, 0, -1],
-                    [0, 1, 0],
-                ]
-            )
-        else:
-            ValueError("Unreachable here!")
-    elif symbol == "-42m":
+    if symbol == "-42m":
         # 45-degree rotation in tetragonal
         P1 = np.array(
             [
