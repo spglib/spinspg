@@ -3,10 +3,9 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Self
 
 import numpy as np
-from typing_extensions import Self
 
 if TYPE_CHECKING:
     from collections.abc import Iterable

@@ -5,7 +5,7 @@
 ```shell
 git clone git@github.com:spglib/spinspg.git
 cd spinspg
-conda create -y -n spinspg python=3.10 pip
+conda create -y -n spinspg python=3.11 pip
 conda activate spinspg
 pip install -e ".[dev,docs]"
 pre-commit install
