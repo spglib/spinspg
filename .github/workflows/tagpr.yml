@@ -1,0 +1,56 @@
+name: Prepare release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: tagpr
+  queue: max
+
+jobs:
+  tagpr:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: read
+    outputs:
+      tag: ${{ steps.tagpr.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: Songmu/tagpr@047aec4b6c0ce166f52958b5a97f5a3d927fd65b # v1.22.0
+        id: tagpr
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+  dispatch:
+    needs: tagpr
+    if: needs.tagpr.outputs.tag != ''
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    strategy:
+      fail-fast: false
+      matrix:
+        workflow: [release.yaml, deploy.yml]
+    steps:
+      # Tags pushed by GITHUB_TOKEN do not trigger push workflows.
+      - name: Start the release workflow on the tag
+        if: matrix.workflow == 'release.yaml' || !contains(needs.tagpr.outputs.tag, '-')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.tagpr.outputs.tag }}
+          WORKFLOW: ${{ matrix.workflow }}
+        run: |
+          # tagpr can return the same tag when a run is retried.
+          runs=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow "$WORKFLOW" \
+            --branch "$RELEASE_TAG" --event workflow_dispatch --limit 1 --json databaseId --jq length)
+          if [[ "$runs" == 0 ]]; then
+            gh workflow run "$WORKFLOW" --repo "$GITHUB_REPOSITORY" --ref "$RELEASE_TAG"
+          fi
