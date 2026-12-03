@@ -13,7 +13,7 @@ from spinspg.utils import NDArrayFloat
 
 def test_get_symmetry_with_cell(fcc):
     lattice, positions, numbers, _ = fcc
-    symmetry = get_symmetry_with_cell(lattice, positions, numbers, 1e-5, -1, backend="moyopy")
+    symmetry = get_symmetry_with_cell(lattice, positions, numbers, 1e-5, -1)
     assert symmetry.prim_rotations.shape == (48, 3, 3)
     assert symmetry.prim_centerings.shape == (4, 3)
 
@@ -29,9 +29,9 @@ def test_distorted_primitive_basis_reconstructs_input_cell(fcc):
     )
 
 
-def test_removed_backend_is_rejected(fcc):
-    with pytest.raises(ValueError, match="Unsupported symmetry backend"):
-        get_spin_symmetry(*fcc, backend="spglib")  # ty: ignore[invalid-argument-type]
+def test_backend_argument_is_rejected(fcc):
+    with pytest.raises(TypeError, match="unexpected keyword argument 'backend'"):
+        get_spin_symmetry(*fcc, backend="moyopy")  # ty: ignore[unknown-argument]
 
 
 def test_spin_space_group_fcc(fcc):

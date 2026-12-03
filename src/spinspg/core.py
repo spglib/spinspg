@@ -6,11 +6,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from spinspg.group import (
-    SYMMETRY_FINDER_BACKEND,
-    get_primitive_spin_symmetry,
-    get_symmetry_with_cell,
-)
+from spinspg.group import get_primitive_spin_symmetry, get_symmetry_with_cell
 
 if TYPE_CHECKING:
     from spinspg.spin import SpinOnlyGroup
@@ -25,7 +21,6 @@ def get_spin_symmetry(
     symprec: float = 1e-5,
     mag_symprec: float | None = None,
     angle_tolerance: float = -1.0,
-    backend: SYMMETRY_FINDER_BACKEND = "moyopy",
 ) -> tuple[
     SpinOnlyGroup,
     np.ndarray[tuple[int, int, int], np.dtype[np.int_]],
@@ -51,9 +46,7 @@ def get_spin_symmetry(
     mag_symprec: float | None
         Tolerance for differences between magnetic moments. Defaults to ``symprec``.
     angle_tolerance: float, default=-1
-        Angular tolerance in degrees. The default uses the backend's automatic tolerance.
-    backend: {"moyopy"}, default="moyopy"
-        Use moyopy for the nonmagnetic symmetry search.
+        Angular tolerance in degrees. The default uses moyopy's automatic tolerance.
 
     Returns
     -------
@@ -67,9 +60,7 @@ def get_spin_symmetry(
         Spin rotation parts of spin symmetry operations in Cartesian coordinates.
 
     """
-    ns = get_symmetry_with_cell(
-        lattice, positions, numbers, symprec, angle_tolerance, backend=backend
-    )
+    ns = get_symmetry_with_cell(lattice, positions, numbers, symprec, angle_tolerance)
     ssg = get_primitive_spin_symmetry(
         ns, magmoms, mag_symprec=mag_symprec if mag_symprec is not None else symprec
     )

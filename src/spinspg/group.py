@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Literal
 
 import numpy as np
 from hsnf import column_style_hermite_normal_form
@@ -17,8 +16,6 @@ from spinspg.utils import (
     is_integer_array,
     ndarray2d_to_integer_tuple,
 )
-
-SYMMETRY_FINDER_BACKEND = Literal["moyopy"]
 
 
 @dataclass
@@ -58,11 +55,8 @@ def get_symmetry_with_cell(
     numbers: NDArrayInt,
     symprec: float,
     angle_tolerance: float,
-    backend: SYMMETRY_FINDER_BACKEND = "moyopy",
 ) -> NonmagneticSymmetry:
     """Find spatial symmetry operations from nonmagnetic crystal structure."""
-    if backend != "moyopy":
-        raise ValueError(f"Unsupported symmetry backend {backend!r}. Use moyopy.")
     cell = Cell(basis=lattice.tolist(), positions=positions.tolist(), numbers=numbers.tolist())
     dataset = MoyoDataset(
         cell,
