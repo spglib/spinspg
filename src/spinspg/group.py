@@ -3,13 +3,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Literal
+from typing import Literal, assert_never
 
 import numpy as np
 from hsnf import column_style_hermite_normal_form
 from moyopy import Cell, MoyoDataset
 from spglib import get_symmetry_dataset
-from typing_extensions import assert_never
 
 from spinspg.permutation import Permutation, get_symmetry_permutations
 from spinspg.spin import SpinOnlyGroup, SpinOnlyGroupType, get_spin_only_group, solve_procrustes
