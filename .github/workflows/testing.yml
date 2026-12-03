@@ -1,9 +1,9 @@
 name: testing
 on:
   push:
-    branches: [develop]
+    branches: [main]
   pull_request:
-    branches: [develop]
+    branches: [main]
 env:
   PYTHON_VERSION: "3.12"
 jobs:
