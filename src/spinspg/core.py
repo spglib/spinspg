@@ -52,9 +52,8 @@ def get_spin_symmetry(
         Tolerance for differences between magnetic moments. Defaults to ``symprec``.
     angle_tolerance: float, default=-1
         Angular tolerance in degrees. The default uses the backend's automatic tolerance.
-    backend: {"moyopy", "spglib"}, default="moyopy"
-        Backend for the nonmagnetic symmetry search. Install ``spinspg[spglib]``
-        to select the spglib backend explicitly.
+    backend: {"moyopy"}, default="moyopy"
+        Use moyopy for the nonmagnetic symmetry search.
 
     Returns
     -------

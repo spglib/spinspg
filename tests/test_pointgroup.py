@@ -2,8 +2,13 @@ from __future__ import annotations
 
 import numpy as np
 import pytest
-from moyopy import operations_from_number
-from spglib import get_pointgroup, get_symmetry_from_database
+from moyopy import (
+    ArithmeticCrystalClass,
+    HallSymbolEntry,
+    PointGroup,
+    Setting,
+    operations_from_number,
+)
 from spgrep.pointgroup import pg_dataset
 from spgrep.utils import is_integer_array
 
@@ -48,9 +53,10 @@ def test_spin_point_group_table():
                     R2 = list({rot for _, rot in spg})
                     B2 = list({srot for srot, _ in spg})
                     r2 = [rot for srot, rot in spg if srot == ((1, 0, 0), (0, 1, 0), (0, 0, 1))]
-                    pointgroup = get_pointgroup(r2)
-                    assert pointgroup is not None
-                    symbol_r2, _, _ = pointgroup
+                    pointgroup = PointGroup(np.asarray(r2).tolist())
+                    symbol_r2 = ArithmeticCrystalClass(
+                        pointgroup.arithmetic_number
+                    ).geometric_crystal_class
 
                     assert len(spg) == len(R)
                     assert set(R2) == set(R)
@@ -198,9 +204,10 @@ def test_get_integer_point_group_3m():
     ],
 )
 def test_get_integer_point_group(hall_number, pointgroup_international):
-    symmetry = get_symmetry_from_database(hall_number)
-    assert symmetry is not None
-    rotations_expect = symmetry["rotations"]
+    operations = operations_from_number(
+        HallSymbolEntry(hall_number).number, setting=Setting.hall_number(hall_number)
+    )
+    rotations_expect = np.array(operations.rotations)
 
     # Generate random orthogonal matrix
     np.random.seed(0)

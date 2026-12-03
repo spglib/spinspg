@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Literal, assert_never
+from typing import Literal
 
 import numpy as np
 from hsnf import column_style_hermite_normal_form
@@ -18,7 +18,7 @@ from spinspg.utils import (
     ndarray2d_to_integer_tuple,
 )
 
-SYMMETRY_FINDER_BACKEND = Literal["spglib", "moyopy"]
+SYMMETRY_FINDER_BACKEND = Literal["moyopy"]
 
 
 @dataclass
@@ -61,38 +61,19 @@ def get_symmetry_with_cell(
     backend: SYMMETRY_FINDER_BACKEND = "moyopy",
 ) -> NonmagneticSymmetry:
     """Find spatial symmetry operations from nonmagnetic crystal structure."""
-    if backend == "spglib":
-        try:
-            from spglib import get_symmetry_dataset
-        except ModuleNotFoundError as exc:
-            if exc.name != "spglib":
-                raise
-            raise ImportError("Install spinspg[spglib] to use backend='spglib'.") from exc
-        # spglib accepts NumPy arrays but annotates cell components as sequences.
-        dataset = get_symmetry_dataset(
-            (lattice, positions, numbers),  # ty: ignore[invalid-argument-type]
-            symprec,
-            angle_tolerance,
-        )
-        if dataset is None:
-            raise ValueError("spglib could not determine the symmetry dataset")
-        rotations = np.asarray(dataset.rotations, dtype=np.int_)
-        translations = dataset.translations
-        prim_lattice = np.asarray(dataset.primitive_lattice, dtype=np.float64)
-    elif backend == "moyopy":
-        cell = Cell(basis=lattice.tolist(), positions=positions.tolist(), numbers=numbers.tolist())
-        dataset = MoyoDataset(
-            cell,
-            symprec=symprec,
-            angle_tolerance=float(np.deg2rad(angle_tolerance)) if angle_tolerance > 0 else None,
-            rotate_basis=False,
-        )
-        rotations = np.array(dataset.operations.rotations, dtype=int)
-        translations = np.array(dataset.operations.translations)
-        # Keep the input metric when moyopy idealizes a slightly distorted cell.
-        prim_lattice = np.asarray(dataset.prim_std_linear).T @ lattice
-    else:
-        assert_never(backend)
+    if backend != "moyopy":
+        raise ValueError(f"Unsupported symmetry backend {backend!r}. Use moyopy.")
+    cell = Cell(basis=lattice.tolist(), positions=positions.tolist(), numbers=numbers.tolist())
+    dataset = MoyoDataset(
+        cell,
+        symprec=symprec,
+        angle_tolerance=float(np.deg2rad(angle_tolerance)) if angle_tolerance > 0 else None,
+        rotate_basis=False,
+    )
+    rotations = np.array(dataset.operations.rotations, dtype=int)
+    translations = np.array(dataset.operations.translations)
+    # Keep the input metric when moyopy idealizes a slightly distorted cell.
+    prim_lattice = np.asarray(dataset.prim_std_linear).T @ lattice
 
     # Unique by rotation parts
     uniq_rotations = []

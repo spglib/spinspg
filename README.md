@@ -16,7 +16,7 @@
 
 ## Usage
 
-`spinspg.get_spin_symmetry` returns spin symmetry operations of a given spin arrangement, analogous to Spglib's [`get_magnetic_symmetry`](https://spglib.readthedocs.io/en/stable/api/autodoc/spglib.html#spglib.get_magnetic_symmetry) for magnetic symmetry operations.
+`spinspg.get_spin_symmetry` returns spin symmetry operations of a given spin arrangement.
 For output details, see the [API reference][api-reference].
 
 ```python
@@ -28,26 +28,32 @@ a = 4.87
 c = 3.31
 x_4f = 0.695169
 lattice = np.diag([a, a, c])
-positions = np.array([  # Fractional coordinates
-    [0, 0, 0],  # Mn(2a)
-    [0.5, 0.5, 0.5],  # Mn(2a)
-    [x_4f, x_4f, 0],  # F(4f)
-    [-x_4f, -x_4f, 0],  # F(4f)
-    [-x_4f + 0.5, x_4f + 0.5, 0.5],  # F(4f)
-    [x_4f + 0.5, -x_4f + 0.5, 0.5],  # F(4f)
-])
+positions = np.array(
+    [  # Fractional coordinates
+        [0, 0, 0],  # Mn(2a)
+        [0.5, 0.5, 0.5],  # Mn(2a)
+        [x_4f, x_4f, 0],  # F(4f)
+        [-x_4f, -x_4f, 0],  # F(4f)
+        [-x_4f + 0.5, x_4f + 0.5, 0.5],  # F(4f)
+        [x_4f + 0.5, -x_4f + 0.5, 0.5],  # F(4f)
+    ]
+)
 numbers = np.array([0, 0, 1, 1, 1, 1])
-magmoms = np.array([  # In Cartesian coordinates
-    [0, 0, 2.5],
-    [0, 0, -2.5],
-    [0, 0, 0],
-    [0, 0, 0],
-    [0, 0, 0],
-    [0, 0, 0],
-])
+magmoms = np.array(
+    [  # In Cartesian coordinates
+        [0, 0, 2.5],
+        [0, 0, -2.5],
+        [0, 0, 0],
+        [0, 0, 0],
+        [0, 0, 0],
+        [0, 0, 0],
+    ]
+)
 
 # Find spin symmetry operations
-sog, rotations, translations, spin_rotations = get_spin_symmetry(lattice, positions, numbers, magmoms)
+sog, rotations, translations, spin_rotations = get_spin_symmetry(
+    lattice, positions, numbers, magmoms
+)
 
 print(f"Spin-only group: {sog}")  # COLLINEAR(axis=[0. 0. 1.])
 
@@ -66,9 +72,7 @@ pip install spinspg
 
 ## How to cite spinspg
 
-If you use `spinspg` in your research, please cite the symmetry backend
-([moyo](https://doi.org/10.6084/m9.figshare.31081162.v1) by default, or [Spglib](https://spglib.readthedocs.io/en/latest/)
-when you select `backend="spglib"`) and the following paper:
+If you use `spinspg` in your research, please cite [moyo](https://doi.org/10.6084/m9.figshare.31081162.v1) and the following paper:
 
 ```
 @article{spinspg,

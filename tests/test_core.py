@@ -9,9 +9,8 @@ from spinspg import get_spin_symmetry
 from spinspg.spin import SpinOnlyGroupType
 
 
-@pytest.mark.parametrize("backend", ["spglib", "moyopy"])
 @pytest.mark.parametrize("kind", list(SpinOnlyGroupType))
-def test_fcc_operation_set(fcc, backend, kind):
+def test_fcc_operation_set(fcc, kind):
     lattice, positions, numbers, _ = fcc
     if kind == SpinOnlyGroupType.NONMAGNETIC:
         moments = np.zeros((4, 3))
@@ -50,7 +49,7 @@ def test_fcc_operation_set(fcc, backend, kind):
                 expected[key] = spin_rotation
 
     sog, rotations, translations, spin_rotations = get_spin_symmetry(
-        lattice, positions, numbers, moments, backend=backend
+        lattice, positions, numbers, moments
     )
     assert sog.spin_only_group_type == kind
     if sog.axis is not None:
@@ -64,16 +63,15 @@ def test_fcc_operation_set(fcc, backend, kind):
     assert not expected
 
 
-@pytest.mark.parametrize("backend", ["spglib", "moyopy"])
 @pytest.mark.parametrize("factor,order", [(0.99, 192), (1.01, 32)])
-def test_magnetic_tolerance_boundary(fcc, backend, factor, order):
+def test_magnetic_tolerance_boundary(fcc, factor, order):
     lattice, positions, numbers, _ = fcc
     tolerance = 1e-3
     moments = np.zeros((4, 3))
     moments[:, 2] = 1
     moments[positions[:, 0] == 0, 2] += factor * tolerance
     sog, rotations, _, _ = get_spin_symmetry(
-        lattice, positions, numbers, moments, mag_symprec=tolerance, backend=backend
+        lattice, positions, numbers, moments, mag_symprec=tolerance
     )
     assert sog.spin_only_group_type == SpinOnlyGroupType.COLLINEAR
     # Above the threshold only 16 x-axis-preserving rotations and two

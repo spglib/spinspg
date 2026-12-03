@@ -30,7 +30,7 @@ import spinspg
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--backend", choices=["moyopy", "spglib"], default="moyopy")
+    parser.add_argument("--backend", choices=["moyopy"], default="moyopy")
     parser.add_argument("--frames", type=int, default=256)
     parser.add_argument("--repeats", type=int, default=5)
     parser.add_argument("--output", type=Path, required=True)
