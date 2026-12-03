@@ -2013,7 +2013,7 @@ requires-dist = [
     { name = "hsnf", specifier = ">=0.3.15" },
     { name = "ipython", marker = "extra == 'dev'" },
     { name = "mkdocstrings", extras = ["python"], marker = "extra == 'docs'" },
-    { name = "moyopy", specifier = ">=0.21.0" },
+    { name = "moyopy", specifier = ">=0.22.3" },
     { name = "numpy", specifier = ">=1.20.1" },
     { name = "pre-commit", marker = "extra == 'testing'" },
     { name = "pytest", marker = "extra == 'testing'" },
