@@ -2,7 +2,7 @@ name: deploy
 
 on:
   push:
-    branches: [main, rc]
+    branches: [rc]
     tags:
       - "v[0-9]+.[0-9]+.[0-9]+"
   workflow_dispatch:
@@ -36,6 +36,8 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           repository-url: https://test.pypi.org/legacy/
+          # A retry may follow a successful TestPyPI upload and a failed PyPI upload.
+          skip-existing: true
           attestations: false
           verbose: true
 
