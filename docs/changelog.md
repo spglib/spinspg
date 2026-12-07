@@ -1,5 +1,10 @@
 # Change Log
 
+## [v0.5.1](https://github.com/spglib/spinspg/compare/v0.5.0...v0.5.1) - 2026-12-07
+
+### Renovate
+- chore(deps): lock file maintenance by @renovate[bot] in https://github.com/spglib/spinspg/pull/58
+
 ## [v0.5.0](https://github.com/spglib/spinspg/compare/v0.4.0...v0.5.0) - 2026-12-03
 
 ### Bug fixes
