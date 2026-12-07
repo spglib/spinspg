@@ -21,7 +21,9 @@
   lockFileMaintenance: {
     enabled: true,
     automerge: true,
-    platformAutomerge: true,
+    platformAutomerge: false,
+    // Lockfile refreshes have no release timestamp for Renovate to check.
+    minimumReleaseAge: null,
   },
   separateMultipleMajor: true,
   minimumReleaseAge: '7d',
