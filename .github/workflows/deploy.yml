@@ -38,11 +38,11 @@ jobs:
           repository-url: https://test.pypi.org/legacy/
           # A retry may follow a successful TestPyPI upload and a failed PyPI upload.
           skip-existing: true
+          # The action will not attest a dist twice in one job; PyPI gets the attestations.
           attestations: false
           verbose: true
 
       - name: Publish package to PyPI
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
         with:
-          attestations: false
           verbose: true
