@@ -80,6 +80,10 @@ zip-safe = false
 # Enable version inference
 [tool.setuptools_scm]
 
+# Skip releases younger than Renovate's minimumReleaseAge, including in lock file maintenance
+[tool.uv]
+exclude-newer = "7 days"
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 

@@ -23,6 +23,7 @@
     automerge: true,
     platformAutomerge: false,
     // Lockfile refreshes have no release timestamp for Renovate to check.
+    // uv applies the same 7-day cooldown via `exclude-newer` in pyproject.toml.
     minimumReleaseAge: null,
   },
   separateMultipleMajor: true,
