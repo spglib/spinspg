@@ -48,3 +48,15 @@ jobs:
         python-version: ${{ env.PYTHON_VERSION }}
     - name: Build
       run: uv run --locked --no-dev --extra docs zensical build --clean --strict
+
+  # Required by the ruleset on main
+  pass:
+    if: always()
+    name: ✅ Pass tests
+    needs: [tests, docs]
+    permissions: {}
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - if: contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')
+        run: exit 1
