@@ -1,5 +1,17 @@
 # Change Log
 
+## [v0.5.1](https://github.com/spglib/spinspg/compare/v0.5.0...v0.5.1) - 2026-12-21
+
+### Renovate
+- chore(deps): lock file maintenance by @renovate[bot] in https://github.com/spglib/spinspg/pull/58
+- chore(deps): update ci and devdependencies by @renovate[bot] in https://github.com/spglib/spinspg/pull/61
+- chore(deps): lock file maintenance by @renovate[bot] in https://github.com/spglib/spinspg/pull/62
+- chore(deps): update ci and devdependencies by @renovate[bot] in https://github.com/spglib/spinspg/pull/64
+### Other changes
+- ci: attest PyPI uploads by @lan496 in https://github.com/spglib/spinspg/pull/60
+- fix: unblock Renovate lockfile automerge by @lan496 in https://github.com/spglib/spinspg/pull/63
+- ci: add gate jobs for required status checks by @lan496 in https://github.com/spglib/spinspg/pull/65
+
 ## [v0.5.0](https://github.com/spglib/spinspg/compare/v0.4.0...v0.5.0) - 2026-12-03
 
 ### Bug fixes
